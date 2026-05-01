@@ -43,9 +43,9 @@ def send_status_notification(complaint_id, old_status, new_status):
         # Email to citizen
         if complaint.citizen.email:
             send_mail(
-                subject      = f'[CivicFix 311] {title}',
-                message      = f'Hello {complaint.citizen.get_full_name()},\n\n{message}\n\nTrack your complaint at: http://localhost:3000/complaints/{complaint.complaint_id}\n\nRegards,\nCivicFix 311 Team',
-                from_email   = settings.EMAIL_HOST_USER or 'noreply@civicfix.in',
+                subject      = f'[CMS] {title}',
+                message      = f'Hello {complaint.citizen.get_full_name()},\n\n{message}\n\nTrack your complaint at: http://localhost:3000/complaints/{complaint.complaint_id}\n\nRegards,\nCMS Team',
+                from_email   = settings.EMAIL_HOST_USER or 'noreply@CMS.in',
                 recipient_list = [complaint.citizen.email],
                 fail_silently = True,
             )

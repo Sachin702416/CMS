@@ -1,5 +1,5 @@
 /**
- * Centralized constants for CivicFix 311
+ * Centralized constants for CMS
  */
 
 // Complaint Priorities

@@ -1,18 +1,18 @@
 databases:
-  - name: civicfix-db
-    databaseName: civicfix_db
-    user: civicfix_user
+  - name: CMS-db
+    databaseName: CMS_db
+    user: CMS_user
     plan: free
 
 services:
   # Django Backend API
   - type: web
-    name: civicfix-backend
+    name: CMS-backend
     runtime: python
     plan: free
     rootDir: backend
     buildCommand: "chmod +x build.sh && ./build.sh"
-    startCommand: "gunicorn civicfix.wsgi:application --bind 0.0.0.0:$PORT"
+    startCommand: "gunicorn CMS.wsgi:application --bind 0.0.0.0:$PORT"
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
@@ -22,7 +22,7 @@ services:
         value: False
       - key: DATABASE_URL
         fromDatabase:
-          name: civicfix-db
+          name: CMS-db
           property: connectionString
       - key: ALLOWED_HOSTS
         sync: false
@@ -36,7 +36,7 @@ services:
 
   # React Frontend
   - type: web
-    name: civicfix-frontend
+    name: CMS-frontend
     runtime: static
     plan: free
     rootDir: frontend

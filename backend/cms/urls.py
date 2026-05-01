@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 from django.http import JsonResponse
 
 def health_check(request):
-    return JsonResponse({'status': 'healthy', 'service': 'civicfix-backend'})
+    return JsonResponse({'status': 'healthy', 'service': 'CMS-backend'})
 
 urlpatterns = [
     path('admin/', admin.site.urls),

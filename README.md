@@ -1,8 +1,8 @@
-# CivicFix 311
+# CMS
 
-**CivicFix 311** is a full-stack civic complaint portal: citizens report issues (with location and photos), track status, and upvote local problems; field officers and department heads manage and resolve cases; admins oversee users and analytics.
+**CMS** is a full-stack civic complaint portal: citizens report issues (with location and photos), track status, and upvote local problems; field officers and department heads manage and resolve cases; admins oversee users and analytics.
 
-For the **as-built** product and technical specification (stack, layout, API behavior, deviations from the original prompt), see **[CivicFix_CursorPrompt.md](./CivicFix_CursorPrompt.md)**.
+For the **as-built** product and technical specification (stack, layout, API behavior, deviations from the original prompt), see **[CMS_CursorPrompt.md](./CMS_CursorPrompt.md)**.
 
 ---
 
@@ -17,8 +17,8 @@ For the **as-built** product and technical specification (stack, layout, API beh
 ## 1. Clone the repository
 
 ```bash
-git clone <your-repo-url> civicfix
-cd civicfix
+git clone <your-repo-url> CMS
+cd CMS
 ```
 
 ---
@@ -47,7 +47,7 @@ copy .env.example .env   # Windows
 # cp .env.example .env   # macOS / Linux
 ```
 
-Default connection in `civicfix/settings.py` matches `.env.example`: `civicfix_db` / `civicfix_user` / `civicfix_pass` on `localhost:5432`.
+Default connection in `CMS/settings.py` matches `.env.example`: `CMS_db` / `CMS_user` / `CMS_pass` on `localhost:5432`.
 
 ### Migrate and seed
 
@@ -114,15 +114,15 @@ Open **http://localhost:3000**. The landing page is public; most app routes requ
 High-level repository tree (omits `venv/`, `node_modules/`, `__pycache__/`, and migration files):
 
 ```
-civicfix/
+CMS/
 ├── README.md
-├── CivicFix_CursorPrompt.md    # Living spec: as-implemented backend + frontend
+├── CMS_CursorPrompt.md    # Living spec: as-implemented backend + frontend
 ├── backend/
 │   ├── manage.py
 │   ├── requirements.txt
 │   ├── .env.example
 │   ├── seed_data.py            # Optional one-off DB seed (categories/depts)
-│   ├── civicfix/               # Django project settings
+│   ├── CMS/               # Django project settings
 │   │   ├── settings.py
 │   │   ├── urls.py
 │   │   ├── wsgi.py
@@ -191,7 +191,7 @@ civicfix/
 | `backend/` | Django REST API, JWT, PostgreSQL, media uploads |
 | `frontend/` | React SPA: routing, API client, maps, charts |
 | `stitch/` | Static HTML prototypes; not required to run the app |
-| `CivicFix_CursorPrompt.md` | Living “as-built” spec (aligned with the repo) |
+| `CMS_CursorPrompt.md` | Living “as-built” spec (aligned with the repo) |
 
 ---
 

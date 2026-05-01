@@ -1,13 +1,13 @@
-# CivicFix 311 — Project specification (as implemented)
+# CMS — Project specification (as implemented)
 
-> **Living document.** This file describes how the **CivicFix 311** codebase is built and behaves today.  
+> **Living document.** This file describes how the **CMS** codebase is built and behaves today.  
 > For setup steps, see **[README.md](./README.md)**.
 
 ---
 
 ## WHAT WE BUILD
 
-A full-stack web application called **CivicFix 311 — Smart Civic Complaint Portal**: a civic complaint system for Indian cities. Citizens submit complaints, officers resolve them, department heads monitor, admins manage users and see analytics.
+A full-stack web application called **CMS — Smart Civic Complaint Portal**: a civic complaint system for Indian cities. Citizens submit complaints, officers resolve them, department heads monitor, admins manage users and see analytics.
 
 ---
 
@@ -33,15 +33,15 @@ A full-stack web application called **CivicFix 311 — Smart Civic Complaint Por
 ## REPOSITORY LAYOUT
 
 ```
-civicfix/
+CMS/
 ├── README.md
-├── CivicFix_CursorPrompt.md      # This file
+├── CMS_CursorPrompt.md      # This file
 ├── backend/
 │   ├── manage.py
 │   ├── requirements.txt            # Pinned versions (Django 6.x — see file)
 │   ├── .env.example
 │   ├── seed_data.py              # Optional one-off seed script
-│   ├── civicfix/                 # Project settings, urls, wsgi, asgi
+│   ├── CMS/                 # Project settings, urls, wsgi, asgi
 │   ├── users/
 │   ├── complaints/
 │   │   └── management/commands/

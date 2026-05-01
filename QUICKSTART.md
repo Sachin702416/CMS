@@ -1,6 +1,6 @@
-# CivicFix 311 - Quick Start Guide
+# CMS - Quick Start Guide
 
-Get CivicFix 311 running in 5 minutes!
+Get CMS running in 5 minutes!
 
 ## 🚀 Quick Start (Development)
 
@@ -8,7 +8,7 @@ Get CivicFix 311 running in 5 minutes!
 
 ```bash
 # 1. Clone and enter directory
-git clone <repo-url> civicfix && cd civicfix
+git clone <repo-url> CMS && cd CMS
 
 # 2. Start all services
 docker-compose up -d
@@ -115,9 +115,9 @@ The system supports 4 user roles:
 ```env
 SECRET_KEY=your-secret-key
 DEBUG=True
-DB_NAME=civicfix_db
-DB_USER=civicfix_user
-DB_PASSWORD=civicfix_pass
+DB_NAME=CMS_db
+DB_USER=CMS_user
+DB_PASSWORD=CMS_pass
 DB_HOST=localhost
 DB_PORT=5432
 ```
@@ -196,7 +196,7 @@ docker-compose up -d
 
 - Full deployment guide: See `DEPLOYMENT.md`
 - Project documentation: See `README.md`
-- Technical spec: See `CivicFix_CursorPrompt.md`
+- Technical spec: See `CMS_CursorPrompt.md`
 
 ---
 

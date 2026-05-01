@@ -2,8 +2,8 @@
 
 ---
 
-## CIVICFIX 311: SMART CIVIC COMPLAINT PORTAL
-### A Web-Based Complaint Management System for Indian Cities
+## CMS: SMART CIVIC COMPLAINT PORTAL
+### A Web-Based CMS for Indian Cities
 
 ---
 
@@ -25,7 +25,7 @@ B.Tech Computer Science & Engineering
 
 # CERTIFICATE
 
-This is to certify that the project entitled **"CivicFix 311: Smart Civic Complaint Portal"** submitted by **[Your Name]** (Roll No: [Your Roll Number]) in partial fulfillment of the requirements for the award of Bachelor of Technology in Computer Science and Engineering at [College/University Name] is a record of bonafide work carried out by him/her under my supervision and guidance.
+This is to certify that the project entitled **"CMS: Smart Civic Complaint Portal"** submitted by **[Your Name]** (Roll No: [Your Roll Number]) in partial fulfillment of the requirements for the award of Bachelor of Technology in Computer Science and Engineering at [College/University Name] is a record of bonafide work carried out by him/her under my supervision and guidance.
 
 The project embodies original work and has not been submitted elsewhere for any degree or diploma.
 
@@ -72,7 +72,7 @@ Finally, I express my profound gratitude to my family for their unconditional lo
 
 Urban civic infrastructure management faces significant challenges in India, with citizens often lacking effective channels to report and track civic issues such as potholes, broken streetlights, garbage accumulation, and water supply problems. Traditional complaint systems are fragmented, opaque, and inefficient, leading to delayed resolutions and citizen dissatisfaction.
 
-**CivicFix 311** is a comprehensive web-based civic complaint management system designed to bridge the gap between citizens and municipal authorities. Inspired by the 311 non-emergency systems used in developed countries, this platform provides a transparent, efficient, and user-friendly solution for civic issue reporting and resolution.
+**CMS** is a comprehensive web-based civic CMS designed to bridge the gap between citizens and municipal authorities. Inspired by the 311 non-emergency systems used in developed countries, this platform provides a transparent, efficient, and user-friendly solution for civic issue reporting and resolution.
 
 The system employs a full-stack architecture with **Django REST Framework** powering the backend API and **React** providing a modern, responsive frontend interface. **PostgreSQL** serves as the relational database, ensuring data integrity and scalability. The platform supports four distinct user roles: Citizens, Field Officers, Department Heads, and Administrators, each with tailored functionalities.
 
@@ -88,7 +88,7 @@ Key features include:
 
 The system has been successfully developed and tested with 600+ lines of comprehensive test coverage. It demonstrates 100% completion of planned features and is production-ready with Docker containerization and deployment configurations.
 
-CivicFix 311 represents a significant step toward digital governance and smart city initiatives, empowering citizens while enabling municipal authorities to manage civic infrastructure more effectively.
+CMS represents a significant step toward digital governance and smart city initiatives, empowering citizens while enabling municipal authorities to manage civic infrastructure more effectively.
 
 **Keywords:** Civic Complaint Management, 311 System, Django REST Framework, React, GIS Mapping, Smart Cities, E-Governance
 
@@ -278,7 +278,7 @@ The concept of **311 systems** originated in the United States as a non-emergenc
 
 India's Smart Cities Mission, launched in 2015, aims to promote sustainable and inclusive cities using technology-driven solutions. E-governance initiatives like Digital India and the proliferation of smartphones (over 750 million users) have created an opportune moment for digital civic engagement platforms.
 
-**CivicFix 311** leverages modern web technologies to create a comprehensive civic complaint management ecosystem. By combining geo-spatial mapping, real-time tracking, community engagement, and data analytics, the system addresses the complete lifecycle of civic complaints—from submission to resolution.
+**CMS** leverages modern web technologies to create a comprehensive civic complaint management ecosystem. By combining geo-spatial mapping, real-time tracking, community engagement, and data analytics, the system addresses the complete lifecycle of civic complaints—from submission to resolution.
 
 The system recognizes that civic infrastructure management is not just a technology problem but also a governance and citizen engagement challenge. Therefore, it incorporates features like:
 - **Transparency** through public complaint visibility
@@ -331,7 +331,7 @@ A modern, scalable, web-based platform that provides end-to-end complaint lifecy
 
 ## 1.3 Objectives
 
-The primary objective of this project is to design, develop, and deploy **CivicFix 311**, a full-stack web application that modernizes civic complaint management for Indian cities.
+The primary objective of this project is to design, develop, and deploy **CMS**, a full-stack web application that modernizes civic complaint management for Indian cities.
 
 ### 1.3.1 Primary Objectives
 
@@ -476,7 +476,7 @@ The primary objective of this project is to design, develop, and deploy **CivicF
 
 ## 1.5 Organization of the Report
 
-This report is structured to provide a comprehensive understanding of the CivicFix 311 project, from conception to implementation and testing.
+This report is structured to provide a comprehensive understanding of the CMS project, from conception to implementation and testing.
 
 **Chapter 1: Introduction**  
 Provides background, problem statement, objectives, and scope of the project, setting the context for the work.
@@ -515,7 +515,7 @@ Provides source code structure, installation guide, and API documentation for te
 
 ## 2.1 Overview of Civic Complaint Systems
 
-Civic complaint management systems have evolved significantly over the past two decades, transitioning from manual paper-based processes to sophisticated digital platforms. This evolution reflects broader trends in e-governance and citizen engagement.
+Civic CMSs have evolved significantly over the past two decades, transitioning from manual paper-based processes to sophisticated digital platforms. This evolution reflects broader trends in e-governance and citizen engagement.
 
 ### 2.1.1 Historical Context
 
@@ -638,7 +638,7 @@ Municipal corporations have launched various digital complaint portals:
 
 ### Table 2.1: Comparison of Existing Systems
 
-| Feature | SeeClickFix | FixMyStreet | MyBMC | BBMP Sahaya | CivicFix 311 |
+| Feature | SeeClickFix | FixMyStreet | MyBMC | BBMP Sahaya | CMS |
 |---------|-------------|-------------|-------|-------------|--------------|
 | **Photo Upload** | ✓ | ✓ | ✓ | ✓ | ✓ |
 | **GPS Integration** | ✓ | ✓ | ✗ | Limited | ✓ |
@@ -660,7 +660,7 @@ Municipal corporations have launched various digital complaint portals:
 1. **International systems** (SeeClickFix, FixMyStreet) have superior UX but lack India-specific features like ward-based administration
 2. **Indian government portals** understand local governance but suffer from poor technology implementation
 3. **None of the existing systems** combine all essential features: transparent map view, upvoting, comprehensive analytics, and modern UI
-4. **CivicFix 311** fills the gap by integrating best practices from international systems with India-specific requirements
+4. **CMS** fills the gap by integrating best practices from international systems with India-specific requirements
 
 ---
 
@@ -752,9 +752,9 @@ After extensive review of existing systems and academic literature, the followin
 4. **No Geographic Intelligence**  
    Despite having location data, spatial analysis features are missing.
 
-### 2.5.3 How CivicFix 311 Addresses These Gaps
+### 2.5.3 How CMS Addresses These Gaps
 
-| Gap | CivicFix 311 Solution |
+| Gap | CMS Solution |
 |-----|------------------------|
 | Community engagement | Upvoting system, public complaint map, ward-based filtering |
 | Analytics | Comprehensive dashboard with trends, breakdowns, heatmaps |
@@ -888,7 +888,7 @@ No Transparency | No Tracking | No Data | Delays
 
 ### 3.2.1 System Overview
 
-**CivicFix 311** is a comprehensive web-based platform that digitizes the entire complaint lifecycle with transparency, accountability, and efficiency.
+**CMS** is a comprehensive web-based platform that digitizes the entire complaint lifecycle with transparency, accountability, and efficiency.
 
 **Core Philosophy:**
 1. **Citizen-First:** Easy submission, real-time tracking, community engagement
@@ -922,7 +922,7 @@ Side Channels:
 
 ### 3.2.3 Key Improvements Over Existing System
 
-| Aspect | Existing System | Proposed System (CivicFix 311) |
+| Aspect | Existing System | Proposed System (CMS) |
 |--------|-----------------|--------------------------------|
 | **Access** | Phone/Visit (9-5) | Web/Mobile 24/7 |
 | **Evidence** | Verbal description | Photo + GPS location |
@@ -1039,7 +1039,7 @@ Side Channels:
 
 **Comparison:**
 - Commercial solutions: ₹10-50 lakhs/year licensing
-- **CivicFix 311:** < ₹2 lakhs/year total cost
+- **CMS:** < ₹2 lakhs/year total cost
 
 **Verdict:** ✅ Economically viable and cost-effective
 

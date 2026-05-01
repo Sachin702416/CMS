@@ -1,5 +1,5 @@
 """
-Production settings for CivicFix 311
+Production settings for CMS
 Import from base settings and override for production
 """
 import os

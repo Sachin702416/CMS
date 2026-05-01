@@ -49,31 +49,31 @@ class Command(BaseCommand):
         self.stdout.write('\n--- Creating Demo Users ---')
         users_data = [
             {'username': 'admin', 'password': 'admin123', 'first_name': 'Admin', 'last_name': 'User',
-             'email': 'admin@civicfix.com', 'role': User.Role.ADMIN, 'approval_status': User.ApprovalStatus.ACTIVE,
+             'email': 'admin@CMS.com', 'role': User.Role.ADMIN, 'approval_status': User.ApprovalStatus.ACTIVE,
              'is_active': True, 'is_staff': True, 'is_superuser': True},
 
             {'username': 'officer1', 'password': 'test1234', 'first_name': 'Rahul', 'last_name': 'Sharma',
-             'email': 'officer1@civicfix.com', 'role': User.Role.FIELD_OFFICER, 'department_name': 'Public Works',
+             'email': 'officer1@CMS.com', 'role': User.Role.FIELD_OFFICER, 'department_name': 'Public Works',
              'approval_status': User.ApprovalStatus.APPROVED, 'is_active': True, 'phone': '9876543210'},
 
             {'username': 'officer2', 'password': 'test1234', 'first_name': 'Amit', 'last_name': 'Kumar',
-             'email': 'officer2@civicfix.com', 'role': User.Role.FIELD_OFFICER, 'department_name': 'Water Department',
+             'email': 'officer2@CMS.com', 'role': User.Role.FIELD_OFFICER, 'department_name': 'Water Department',
              'approval_status': User.ApprovalStatus.APPROVED, 'is_active': True, 'phone': '9876543211'},
 
             {'username': 'depthead1', 'password': 'test1234', 'first_name': 'Priya', 'last_name': 'Verma',
-             'email': 'depthead1@civicfix.com', 'role': User.Role.DEPT_HEAD, 'department_name': 'Sanitation',
+             'email': 'depthead1@CMS.com', 'role': User.Role.DEPT_HEAD, 'department_name': 'Sanitation',
              'approval_status': User.ApprovalStatus.APPROVED, 'is_active': True, 'phone': '9876543212'},
 
             {'username': 'citizen1', 'password': 'test1234', 'first_name': 'Raj', 'last_name': 'Patel',
-             'email': 'citizen1@civicfix.com', 'role': User.Role.CITIZEN,
+             'email': 'citizen1@CMS.com', 'role': User.Role.CITIZEN,
              'approval_status': User.ApprovalStatus.ACTIVE, 'is_active': True, 'phone': '9876543213'},
 
             {'username': 'citizen2', 'password': 'test1234', 'first_name': 'Sita', 'last_name': 'Singh',
-             'email': 'citizen2@civicfix.com', 'role': User.Role.CITIZEN,
+             'email': 'citizen2@CMS.com', 'role': User.Role.CITIZEN,
              'approval_status': User.ApprovalStatus.ACTIVE, 'is_active': True, 'phone': '9876543214'},
 
             {'username': 'pending1', 'password': 'test1234', 'first_name': 'Vikram', 'last_name': 'Joshi',
-             'email': 'pending1@civicfix.com', 'role': User.Role.FIELD_OFFICER, 'department_name': 'Electrical',
+             'email': 'pending1@CMS.com', 'role': User.Role.FIELD_OFFICER, 'department_name': 'Electrical',
              'approval_status': User.ApprovalStatus.PENDING, 'is_active': False, 'phone': '9876543215'},
         ]
 

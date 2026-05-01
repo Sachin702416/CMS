@@ -1,273 +1,145 @@
-import { useState, useEffect } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { authAPI } from '../../services/api';
+import { notificationsAPI } from '../../services/api';
 
 const NAV_ITEMS = {
-  citizen: [
-    { to: '/dashboard', icon: 'dashboard', label: 'Overview' },
-    { to: '/notifications', icon: 'notifications', label: 'Notifications' },
-    { to: '/complaints', icon: 'assignment', label: 'My Complaints' },
-    { to: '/complaints/new', icon: 'add_circle', label: 'New Complaint' },
-    { to: '/map', icon: 'map', label: 'Live Map' },
-    { to: '/profile', icon: 'person', label: 'Profile' },
-  ],
-  field_officer: [
-    { to: '/dashboard', icon: 'dashboard', label: 'Overview' },
-    { to: '/notifications', icon: 'notifications', label: 'Notifications' },
-    { to: '/complaints', icon: 'assignment', label: 'Assigned Tasks' },
-    { to: '/map', icon: 'map', label: 'Live Map' },
-    { to: '/profile', icon: 'person', label: 'Profile' },
+  admin: [
+    { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'Analytics', path: '/analytics', icon: 'monitoring' },
+    { label: 'Map View', path: '/map', icon: 'map' },
+    { label: 'Users', path: '/admin/users', icon: 'group' },
+    { label: 'Approvals', path: '/admin/approvals', icon: 'verified_user' },
   ],
   dept_head: [
-    { to: '/dashboard', icon: 'dashboard', label: 'Overview' },
-    { to: '/notifications', icon: 'notifications', label: 'Notifications' },
-    { to: '/complaints', icon: 'assignment', label: 'Complaints' },
-    { to: '/analytics', icon: 'analytics', label: 'Analytics' },
-    { to: '/map', icon: 'map', label: 'Live Map' },
-    { to: '/admin/users', icon: 'group', label: 'Users' },
-    { to: '/profile', icon: 'person', label: 'Profile' },
+    { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'Analytics', path: '/analytics', icon: 'monitoring' },
+    { label: 'Map View', path: '/map', icon: 'map' },
+    { label: 'Users', path: '/admin/users', icon: 'group' },
   ],
-  admin: [
-    { to: '/dashboard', icon: 'dashboard', label: 'Overview' },
-    { to: '/notifications', icon: 'notifications', label: 'Notifications' },
-    { to: '/complaints', icon: 'assignment', label: 'All Complaints' },
-    { to: '/analytics', icon: 'analytics', label: 'Analytics' },
-    { to: '/map', icon: 'map', label: 'Live Map' },
-    { to: '/admin/users', icon: 'group', label: 'Manage Users' },
-    { to: '/admin/approvals', icon: 'schedule', label: 'Approvals', badge: true },
-    { to: '/profile', icon: 'person', label: 'Profile' },
+  field_officer: [
+    { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'Map View', path: '/map', icon: 'map' },
   ],
-};
-
-const ROLE_LABELS = {
-  citizen: 'Citizen',
-  field_officer: 'Officer',
-  dept_head: 'Dept Head',
-  admin: 'Admin',
+  citizen: [
+    { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'My Complaints', path: '/complaints', icon: 'list_alt' },
+    { label: 'New Complaint', path: '/complaints/new', icon: 'add_circle' },
+    { label: 'Live Map', path: '/map', icon: 'map' },
+  ],
 };
 
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [pendingCount, setPendingCount] = useState(0);
-  const items = NAV_ITEMS[user?.role] || NAV_ITEMS.citizen;
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const profileRef = useRef(null);
 
-  // Fetch pending approvals count for admin
+  const navLinks = NAV_ITEMS[user?.role] || [];
+  const initials = `${(user?.first_name?.[0] || '').toUpperCase()}${(user?.last_name?.[0] || '').toUpperCase()}` || user?.username?.[0]?.toUpperCase() || '?';
+
   useEffect(() => {
-    if (user?.role !== 'admin') return;
-
-    const fetchPendingCount = async () => {
-      try {
-        const { data } = await authAPI.getApprovalCount();
-        setPendingCount(data.count || 0);
-      } catch (err) {
-        // Silent fail
-      }
-    };
-
-    fetchPendingCount();
-    const interval = setInterval(fetchPendingCount, 60000); // Poll every 60 seconds
-
+    const fetchUnread = async () => { try { const { data } = await notificationsAPI.unreadCount(); setUnreadCount(data.unread || 0); } catch {} };
+    fetchUnread();
+    const interval = setInterval(fetchUnread, 30000);
     return () => clearInterval(interval);
-  }, [user]);
+  }, []);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  useEffect(() => {
+    const handleClickOutside = (event) => { if (profileRef.current && !profileRef.current.contains(event.target)) setProfileOpen(false); };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-  const initials = (user?.first_name?.[0] || user?.username?.[0] || '?').toUpperCase();
+  // Close mobile menu on route change
+  useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
+
+  const handleLogout = () => { logout(); navigate('/login'); };
 
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar */}
-      <aside className="w-64 bg-brand-navy text-white flex-shrink-0 flex flex-col hidden lg:flex">
-        {/* Logo */}
-        <div className="p-6 flex items-center space-x-3 cursor-pointer" onClick={() => navigate('/')}>
-          <div className="bg-brand-orange w-10 h-10 flex items-center justify-center rounded font-bold text-lg">
-            CF
-          </div>
-          <span className="text-xl font-bold tracking-tight">
-            CivicFix <span className="font-normal text-slate-300">311</span>
-          </span>
+    <div className="min-h-screen flex flex-col bg-dark-900 text-slate-200">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-50 glass-panel border-b-0 border-x-0 border-t-0 border-white/5 rounded-none px-4 lg:px-8 h-20 flex items-center justify-between">
+        <div className="flex items-center gap-8">
+          <Link to="/dashboard" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold shadow-glow-primary transition-all duration-300 group-hover:scale-105">CMS</div>
+            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 tracking-tight hidden sm:block">CMS</span>
+          </Link>
+          
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-2">
+            {navLinks.map((item) => {
+              const isActive = location.pathname.startsWith(item.path) && (item.path !== '/dashboard' || location.pathname === '/dashboard');
+              return (
+                <Link key={item.path} to={item.path} className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${isActive ? 'bg-primary/20 text-primary shadow-[inset_0_0_15px_rgba(99,102,241,0.2)] border border-primary/30' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
+                  <span className={`material-symbols-outlined text-[20px] ${isActive ? 'text-primary' : ''}`}>{item.icon}</span>
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* User Chip */}
-        <div className="px-6 py-4 border-b border-slate-700/50">
-          <div className="flex items-center space-x-3 bg-slate-800/50 p-3 rounded-lg">
-            <div className="w-10 h-10 rounded-full bg-slate-600 flex items-center justify-center font-bold text-sm">
-              {initials}
-            </div>
-            <div className="overflow-hidden">
-              <p className="text-sm font-semibold truncate">
-                {user?.first_name || user?.username || 'User'}
-              </p>
-              <span className="text-[10px] uppercase tracking-wider bg-brand-orange px-1.5 py-0.5 rounded font-bold">
-                {ROLE_LABELS[user?.role] || 'User'}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Navigation */}
-        <nav className="flex-grow py-6">
-          <ul className="space-y-1">
-            {items.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/dashboard'}
-                  className={({ isActive }) =>
-                    `flex items-center justify-between px-6 py-3 border-l-4 transition-all ${
-                      isActive
-                        ? 'border-brand-orange bg-slate-800/30 text-white font-medium'
-                        : 'border-transparent text-slate-400 hover:text-white hover:bg-slate-800/20'
-                    }`
-                  }
-                >
-                  <div className="flex items-center">
-                    <span className="material-symbols-outlined w-5 h-5 mr-3 text-[20px]">
-                      {item.icon}
-                    </span>
-                    {item.label}
-                  </div>
-                  {item.badge && pendingCount > 0 && (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
-                      {pendingCount}
-                    </span>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Sign Out */}
-        <div className="p-6">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-slate-400 hover:text-brand-orange hover:bg-brand-orange/10 rounded-lg transition-colors"
-          >
-            <span className="material-symbols-outlined text-[18px]">logout</span>
-            Sign Out
-          </button>
-          <p className="text-slate-500 text-xs mt-4 text-center">© 2024 CivicFix v2.4</p>
-        </div>
-      </aside>
-
-      {/* Mobile Header */}
-      <div className="flex-grow flex flex-col overflow-y-auto">
-        <header className="lg:hidden bg-brand-navy text-white p-4 flex justify-between items-center sticky top-0 z-50">
-          <div className="flex items-center space-x-2">
-            <div className="bg-brand-orange w-8 h-8 flex items-center justify-center rounded font-bold text-sm">
-              CF
-            </div>
-            <span className="font-bold">CivicFix</span>
-          </div>
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-            </svg>
-          </button>
-        </header>
-
-        {/* Mobile Menu Drawer */}
-        {mobileMenuOpen && (
-          <>
-            {/* Overlay */}
-            <div
-              className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-              onClick={() => setMobileMenuOpen(false)}
-            />
-
-            {/* Drawer */}
-            <nav className="fixed top-0 left-0 w-72 h-full bg-brand-navy z-50 transform transition-transform lg:hidden overflow-y-auto">
-              {/* Close Button */}
-              <div className="flex items-center justify-between p-4 border-b border-slate-700/50">
-                <div className="flex items-center space-x-2">
-                  <div className="bg-brand-orange w-8 h-8 flex items-center justify-center rounded font-bold text-sm">
-                    CF
-                  </div>
-                  <span className="font-bold text-white">CivicFix</span>
+        <div className="flex items-center gap-4">
+          <Link to="/notifications" className="relative p-2 text-slate-400 hover:text-white transition-colors rounded-full hover:bg-white/5">
+            <span className="material-symbols-outlined">notifications</span>
+            {unreadCount > 0 && <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-accent rounded-full shadow-glow-accent animate-pulse" />}
+          </Link>
+          
+          <div className="relative hidden sm:block" ref={profileRef}>
+            <button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-3 p-1 pr-3 rounded-full border border-white/10 hover:border-white/20 hover:bg-white/5 transition-all">
+              <div className="w-8 h-8 rounded-full bg-dark-700 flex items-center justify-center text-xs font-bold text-white border border-white/10">{initials}</div>
+              <div className="text-left"><p className="text-sm font-semibold text-white leading-tight">{user?.first_name || user?.username}</p></div>
+              <span className="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+            </button>
+            
+            {profileOpen && (
+              <div className="absolute right-0 mt-3 w-56 glass-panel rounded-xl py-2 shadow-2xl animate-fade-in border border-white/10 origin-top-right">
+                <div className="px-4 py-3 border-b border-white/10 mb-2">
+                  <p className="text-sm text-white font-semibold">{user?.first_name} {user?.last_name}</p>
+                  <p className="text-xs text-slate-400 truncate">{user?.email}</p>
                 </div>
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-white p-2"
-                >
-                  <span className="material-symbols-outlined">close</span>
-                </button>
+                <Link to="/profile" className="flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors"><span className="material-symbols-outlined text-[18px]">person</span> Profile Settings</Link>
+                <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors"><span className="material-symbols-outlined text-[18px]">logout</span> Sign Out</button>
               </div>
+            )}
+          </div>
+          
+          <button className="lg:hidden p-2 text-slate-400 hover:text-white" onClick={() => setMobileMenuOpen(true)}>
+            <span className="material-symbols-outlined text-2xl">menu</span>
+          </button>
+        </div>
+      </header>
 
-              {/* User Chip */}
-              <div className="px-4 py-4 border-b border-slate-700/50">
-                <div className="flex items-center space-x-3 bg-slate-800/50 p-3 rounded-lg">
-                  <div className="w-10 h-10 rounded-full bg-slate-600 flex items-center justify-center font-bold text-sm text-white">
-                    {initials}
-                  </div>
-                  <div className="overflow-hidden">
-                    <p className="text-sm font-semibold truncate text-white">
-                      {user?.first_name || user?.username || 'User'}
-                    </p>
-                    <span className="text-[10px] uppercase tracking-wider bg-brand-orange px-1.5 py-0.5 rounded font-bold text-white">
-                      {ROLE_LABELS[user?.role] || 'User'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Navigation Links */}
-              <ul className="py-4 space-y-1">
-                {items.map((item) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      end={item.to === '/dashboard'}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between px-4 py-3 border-l-4 transition-all ${
-                          isActive
-                            ? 'border-brand-orange bg-slate-800/30 text-white font-medium'
-                            : 'border-transparent text-slate-400 hover:text-white hover:bg-slate-800/20'
-                        }`
-                      }
-                    >
-                      <div className="flex items-center">
-                        <span className="material-symbols-outlined w-5 h-5 mr-3 text-[20px]">
-                          {item.icon}
-                        </span>
-                        {item.label}
-                      </div>
-                      {item.badge && pendingCount > 0 && (
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
-                          {pendingCount}
-                        </span>
-                      )}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Sign Out */}
-              <div className="p-4 absolute bottom-0 left-0 right-0 bg-brand-navy border-t border-slate-700/50">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    handleLogout();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-slate-400 hover:text-brand-orange hover:bg-brand-orange/10 rounded-lg transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[18px]">logout</span>
-                  Sign Out
-                </button>
-              </div>
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[60] glass-panel flex flex-col items-center justify-center animate-fade-in">
+          <button onClick={() => setMobileMenuOpen(false)} className="absolute top-6 right-6 p-2 text-slate-400 hover:text-white"><span className="material-symbols-outlined text-3xl">close</span></button>
+          <div className="flex flex-col items-center gap-8 w-full max-w-sm px-6">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-3xl font-bold shadow-glow-primary mb-4">CMS</div>
+            <nav className="flex flex-col w-full gap-2">
+              {navLinks.map((item) => (
+                <Link key={item.path} to={item.path} className="flex items-center gap-4 px-6 py-4 rounded-2xl text-lg font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all">
+                  <span className="material-symbols-outlined text-primary">{item.icon}</span>{item.label}
+                </Link>
+              ))}
             </nav>
-          </>
-        )}
+            <div className="w-full h-px bg-white/10 my-4" />
+            <Link to="/profile" className="flex items-center gap-4 px-6 py-4 w-full rounded-2xl text-lg font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all"><span className="material-symbols-outlined">person</span> Profile</Link>
+            <button onClick={handleLogout} className="flex items-center justify-center gap-3 w-full py-4 mt-4 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 transition-all font-semibold"><span className="material-symbols-outlined">logout</span> Sign Out</button>
+          </div>
+        </div>
+      )}
 
-        <main className="flex-grow bg-brand-bg">{children}</main>
-      </div>
+      {/* Main Content Area */}
+      <main className="flex-1 overflow-x-hidden p-4 lg:p-8 animate-fade-in">
+        <div className="max-w-[1600px] mx-auto w-full h-full">
+          {children}
+        </div>
+      </main>
     </div>
   );
 }

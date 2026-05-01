@@ -1,6 +1,6 @@
-# CivicFix 311 - Deployment Guide
+# CMS - Deployment Guide
 
-This guide will help you deploy CivicFix 311 to production using Docker.
+This guide will help you deploy CMS to production using Docker.
 
 ## Prerequisites
 
@@ -17,8 +17,8 @@ This guide will help you deploy CivicFix 311 to production using Docker.
 ### 1. Clone and Configure
 
 ```bash
-git clone <your-repo-url> civicfix
-cd civicfix
+git clone <your-repo-url> CMS
+cd CMS
 ```
 
 ### 2. Backend Configuration
@@ -30,7 +30,7 @@ cp .env.production.example .env
 
 Edit `.env` and set:
 - `SECRET_KEY` - Generate with `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`
-- `ALLOWED_HOSTS` - Your domain (e.g., `civicfix.com,www.civicfix.com`)
+- `ALLOWED_HOSTS` - Your domain (e.g., `CMS.com,www.CMS.com`)
 - `DB_PASSWORD` - Strong database password
 - `CORS_ALLOWED_ORIGINS` - Your frontend URL
 - `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` - Email credentials
@@ -176,10 +176,10 @@ docker-compose logs --tail=100 backend
 
 ```bash
 # Backup
-docker-compose exec db pg_dump -U civicfix_user civicfix_db > backup_$(date +%Y%m%d).sql
+docker-compose exec db pg_dump -U CMS_user CMS_db > backup_$(date +%Y%m%d).sql
 
 # Restore
-cat backup_20250101.sql | docker-compose exec -T db psql -U civicfix_user civicfix_db
+cat backup_20250101.sql | docker-compose exec -T db psql -U CMS_user CMS_db
 ```
 
 ### Updates

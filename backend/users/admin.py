@@ -11,13 +11,13 @@ class CustomUserAdmin(UserAdmin):
     ordering      = ['-date_joined']
 
     fieldsets = UserAdmin.fieldsets + (
-        ('CivicFix Info', {
+        ('CMS Info', {
             'fields': ('role', 'phone', 'avatar', 'department', 'ward', 'is_verified')
         }),
     )
 
     add_fieldsets = UserAdmin.add_fieldsets + (
-        ('CivicFix Info', {
+        ('CMS Info', {
             'fields': ('email', 'first_name', 'last_name', 'role', 'phone', 'department')
         }),
     )

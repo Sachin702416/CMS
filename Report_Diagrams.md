@@ -1,4 +1,4 @@
-# CIVICFIX 311 - PROJECT DIAGRAMS
+# CMS - PROJECT DIAGRAMS
 
 This file contains all diagrams for the BTech Project Report in multiple formats:
 1. **Mermaid Code** - Can be rendered at https://mermaid.live/ or in VS Code with Mermaid extension
@@ -509,7 +509,7 @@ graph TB
     end
     
     C -->|Complaints<br/>Upvotes<br/>Confirmations| SYS
-    SYS[CivicFix 311<br/>System] -->|Status Updates<br/>Notifications| C
+    SYS[CMS<br/>System] -->|Status Updates<br/>Notifications| C
     
     O -->|Status Updates<br/>Assignments<br/>Notes| SYS
     SYS -->|Complaint Queue<br/>Analytics| O
@@ -530,7 +530,7 @@ graph TB
                     │                          │
     ┌──────────┐    │                          │    ┌──────────┐
     │          │───►│                          │◄───│          │
-    │ Citizen  │    │    CivicFix 311         │    │Municipal │
+    │ Citizen  │    │    CMS         │    │Municipal │
     │          │◄───│       System            │───►│  Staff   │
     └──────────┘    │                          │    └──────────┘
                     │  (All Processing &       │
@@ -709,7 +709,7 @@ sequenceDiagram
 
 **Figure 5.5: Landing Page**
 - Capture full-page screenshot at 1920x1080
-- Show hero section with "CivicFix 311" branding
+- Show hero section with "CMS" branding
 - Include "How It Works" section
 - Annotate: Navigation menu, CTA buttons, Features section
 
@@ -1037,5 +1037,5 @@ Manage Users         │    ✗    │    ✗    │     ✗     │   ✓   │
 
 ---
 
-All diagrams designed for CivicFix 311 BTech Project Report
+All diagrams designed for CMS BTech Project Report
 Created: April 2026

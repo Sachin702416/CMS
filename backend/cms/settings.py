@@ -1,5 +1,5 @@
 """
-CivicFix 311 - Django Settings
+CMS - Django Settings
 """
 import os
 from pathlib import Path
@@ -9,7 +9,7 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = config('SECRET_KEY', default='django-insecure-civicfix-311-change-in-production-xyz123')
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-CMS-311-change-in-production-xyz123')
 
 DEBUG = config('DEBUG', default=True, cast=bool)
 
@@ -50,7 +50,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'civicfix.urls'
+ROOT_URLCONF = 'cms.urls'
 
 TEMPLATES = [
     {
@@ -68,15 +68,11 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'civicfix.wsgi.application'
+WSGI_APPLICATION = 'cms.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=f"postgresql://{config('DB_USER', default='civicfix_user')}:"
-                f"{config('DB_PASSWORD', default='civicfix_pass')}@"
-                f"{config('DB_HOST', default='localhost')}:"
-                f"{config('DB_PORT', default='5432')}/"
-                f"{config('DB_NAME', default='civicfix_db')}",
+        default=f"sqlite:///{BASE_DIR}/db.sqlite3",
         conn_max_age=600
     )
 }

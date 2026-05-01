@@ -1,4 +1,4 @@
-# CIVICFIX 311 - CHAPTERS 2-7
+# CMS - CHAPTERS 2-7
 ## (Continuation - Medicaps University Format)
 
 ---
@@ -7,7 +7,7 @@
 
 ## 2.1 Feasibility Study
 
-A feasibility study is conducted to assess the practicality and viability of the proposed CivicFix 311 system across multiple dimensions before committing resources to full-scale development.
+A feasibility study is conducted to assess the practicality and viability of the proposed CMS system across multiple dimensions before committing resources to full-scale development.
 
 ### 2.1.1 Technical Feasibility
 
@@ -102,7 +102,7 @@ A feasibility study is conducted to assess the practicality and viability of the
 |--------|-----------|-------------|
 | Commercial SaaS (SeeClickFix type) | ₹10-50 lakhs | Vendor lock-in, licensing fees |
 | Custom Development (Agency) | ₹25-75 lakhs (one-time) + ₹5-10 lakhs (maintenance) | High initial cost |
-| **CivicFix 311 (Open Source)** | **₹67,000 - ₹3,14,000** | **No licensing, customizable** |
+| **CMS (Open Source)** | **₹67,000 - ₹3,14,000** | **No licensing, customizable** |
 
 **Conclusion:** ✅ **Economically Feasible** - Extremely cost-effective solution with ROI in months. Significantly cheaper than commercial alternatives while providing equal or better functionality.
 
@@ -317,7 +317,7 @@ A feasibility study is conducted to assess the practicality and viability of the
 | Schedule | ✅ Feasible | High |
 | **Overall** | **✅ FEASIBLE** | **HIGH** |
 
-**Recommendation:** **PROCEED** with full-scale development of CivicFix 311. All feasibility dimensions show positive outcomes with manageable risks.
+**Recommendation:** **PROCEED** with full-scale development of CMS. All feasibility dimensions show positive outcomes with manageable risks.
 
 ---
 
@@ -325,12 +325,12 @@ A feasibility study is conducted to assess the practicality and viability of the
 
 ### 2.2.1 Purpose
 
-This Software Requirement Specification (SRS) document provides a complete description of the CivicFix 311 system. It specifies the functional and non-functional requirements, hardware and software requirements, and serves as a contract between the development team and stakeholders.
+This Software Requirement Specification (SRS) document provides a complete description of the CMS system. It specifies the functional and non-functional requirements, hardware and software requirements, and serves as a contract between the development team and stakeholders.
 
 ### 2.2.2 Scope
 
-**Product Name:** CivicFix 311  
-**Product Description:** A web-based civic complaint management system for Indian municipalities
+**Product Name:** CMS  
+**Product Description:** A web-based civic CMS for Indian municipalities
 
 **Benefits:**
 - Citizens: Convenient complaint submission, real-time tracking, transparency
@@ -704,7 +704,7 @@ Requirements validation ensures that the specified requirements are correct, com
 
 **Justification:**
 
-CivicFix 311 development follows the **Agile Iterative and Incremental** model for the following reasons:
+CMS development follows the **Agile Iterative and Incremental** model for the following reasons:
 
 **1. Evolving Requirements**
 - Civic tech requirements may evolve based on user feedback
@@ -825,7 +825,7 @@ CivicFix 311 development follows the **Agile Iterative and Incremental** model f
 
 ### 2.5.5 Comparison with Other Models
 
-| Model | Pros for CivicFix | Cons for CivicFix | Verdict |
+| Model | Pros for CMS | Cons for CMS | Verdict |
 |-------|-------------------|-------------------|---------|
 | **Waterfall** | Clear phases, easy to plan | Inflexible, late testing, high risk | ❌ Unsuitable |
 | **V-Model** | Testing focus | Still sequential, inflexible | ❌ Unsuitable |
@@ -855,7 +855,7 @@ CivicFix 311 development follows the **Agile Iterative and Incremental** model f
 
 ## 2.6 Summary
 
-This chapter presented a comprehensive requirement analysis and system specification for CivicFix 311:
+This chapter presented a comprehensive requirement analysis and system specification for CMS:
 
 **Feasibility Study:**
 - Technical: ✅ Feasible with Django + React + PostgreSQL
@@ -896,11 +896,11 @@ The system is ready to proceed to the **Design Phase** (Chapter 3).
 
 ## 3.1 System Architecture
 
-System architecture defines the high-level structure of CivicFix 311, identifying major components, their relationships, and interaction patterns.
+System architecture defines the high-level structure of CMS, identifying major components, their relationships, and interaction patterns.
 
 ### 3.1.1 Architectural Style
 
-CivicFix 311 employs a **Three-Tier Architecture** with **RESTful API** communication, separating concerns into presentation, application, and data layers.
+CMS employs a **Three-Tier Architecture** with **RESTful API** communication, separating concerns into presentation, application, and data layers.
 
 **Advantages:**
 - **Separation of Concerns:** Each tier has distinct responsibility

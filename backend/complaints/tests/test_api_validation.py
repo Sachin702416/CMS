@@ -37,7 +37,7 @@ def make_invalid_image_file(name="not-image.jpg"):
     )
 
 
-class CivicFixAPITestBase(APITestCase):
+class CMSAPITestBase(APITestCase):
     """
     Shared helpers for API validation tests.
 
@@ -72,33 +72,33 @@ class CivicFixAPITestBase(APITestCase):
         # Roles
         self.citizen1 = self._create_user(
             username="citizen1",
-            password="CivicFix311!A9s",
+            password="CMS!A9s",
             role=User.Role.CITIZEN,
             ward="Ward A",
         )
         self.citizen2 = self._create_user(
             username="citizen2",
-            password="CivicFix311!B9s",
+            password="CMS!B9s",
             role=User.Role.CITIZEN,
             ward="Ward B",
         )
         self.field_officer = self._create_user(
             username="officer1",
-            password="CivicFix311!C9s",
+            password="CMS!C9s",
             role=User.Role.FIELD_OFFICER,
             department=self.dept,
             ward="Ward A",
         )
         self.dept_head = self._create_user(
             username="depthead1",
-            password="CivicFix311!D9s",
+            password="CMS!D9s",
             role=User.Role.DEPT_HEAD,
             department=self.dept,
             ward="Ward A",
         )
         self.admin = self._create_user(
             username="admin1",
-            password="CivicFix311!E9s",
+            password="CMS!E9s",
             role=User.Role.ADMIN,
             department=self.dept,
             ward="Ward A",
@@ -205,19 +205,19 @@ class CivicFixAPITestBase(APITestCase):
         return data
 
     def _auth_as_citizen1(self):
-        return self._auth(self.citizen1.username, "CivicFix311!A9s")
+        return self._auth(self.citizen1.username, "CMS!A9s")
 
     def _auth_as_citizen2(self):
-        return self._auth(self.citizen2.username, "CivicFix311!B9s")
+        return self._auth(self.citizen2.username, "CMS!B9s")
 
     def _auth_as_field_officer(self):
-        return self._auth(self.field_officer.username, "CivicFix311!C9s")
+        return self._auth(self.field_officer.username, "CMS!C9s")
 
     def _auth_as_dept_head(self):
-        return self._auth(self.dept_head.username, "CivicFix311!D9s")
+        return self._auth(self.dept_head.username, "CMS!D9s")
 
     def _auth_as_admin(self):
-        return self._auth(self.admin.username, "CivicFix311!E9s")
+        return self._auth(self.admin.username, "CMS!E9s")
 
     def _create_complaint_via_api(self, *, user="citizen1", category_id=None, payload_overrides=None, image=None):
         payload_overrides = payload_overrides or {}
@@ -226,7 +226,7 @@ class CivicFixAPITestBase(APITestCase):
         if user == "citizen1":
             self._auth_as_citizen1()
         elif user == "citizen2":
-            res = self._auth(self.citizen2.username, "CivicFix311!B9s")
+            res = self._auth(self.citizen2.username, "CMS!B9s")
         else:
             raise ValueError("Unknown user for helper")
 
@@ -256,15 +256,15 @@ class CivicFixAPITestBase(APITestCase):
         )
 
 
-class AuthAndRegistrationValidationTests(CivicFixAPITestBase):
+class AuthAndRegistrationValidationTests(CMSAPITestBase):
     def test_register_role_forced_to_citizen(self):
         res = self.client.post(
             "/api/auth/register/",
             {
                 "username": "newuser",
                 "email": "newuser@example.com",
-                "password": "CivicFix311!Z9s",
-                "password2": "CivicFix311!Z9s",
+                "password": "CMS!Z9s",
+                "password2": "CMS!Z9s",
                 "first_name": "New",
                 "last_name": "User",
                 "phone": "123",
@@ -283,7 +283,7 @@ class AuthAndRegistrationValidationTests(CivicFixAPITestBase):
             {
                 "username": "mismatchuser",
                 "email": "mismatchuser@example.com",
-                "password": "CivicFix311!Z9s",
+                "password": "CMS!Z9s",
                 "password2": "DifferentPassword!1",
                 "first_name": "M",
                 "last_name": "U",
@@ -321,7 +321,7 @@ class AuthAndRegistrationValidationTests(CivicFixAPITestBase):
         self.assertEqual(res.status_code, 401)
 
 
-class ComplaintCreateValidationTests(CivicFixAPITestBase):
+class ComplaintCreateValidationTests(CMSAPITestBase):
     def test_create_complaint_missing_category_id(self):
         self._auth_as_citizen1()
         res = self.client.post(
@@ -392,7 +392,7 @@ class ComplaintCreateValidationTests(CivicFixAPITestBase):
         self.assertEqual(complaint.citizen_id, self.citizen1.id)
 
 
-class ComplaintDetailAndStatusValidationTests(CivicFixAPITestBase):
+class ComplaintDetailAndStatusValidationTests(CMSAPITestBase):
     def test_citizen_can_edit_only_own_complaint(self):
         self._auth_as_citizen1()
         res = self.client.patch(
@@ -449,7 +449,7 @@ class ComplaintDetailAndStatusValidationTests(CivicFixAPITestBase):
         self.assertTrue(StatusHistory.objects.filter(complaint=self.complaint1, new_status=Complaint.Status.IN_PROGRESS).exists())
 
 
-class UpvoteAndConfirmationValidationTests(CivicFixAPITestBase):
+class UpvoteAndConfirmationValidationTests(CMSAPITestBase):
     def test_upvote_toggle_increments_and_decrements(self):
         self._auth_as_citizen1()
         # Start from a known count.
@@ -532,7 +532,7 @@ class UpvoteAndConfirmationValidationTests(CivicFixAPITestBase):
         self.assertTrue(StatusHistory.objects.filter(complaint=self.complaint2, new_status=Complaint.Status.CLOSED).exists())
 
 
-class AssignmentAndPermissionsValidationTests(CivicFixAPITestBase):
+class AssignmentAndPermissionsValidationTests(CMSAPITestBase):
     def test_assign_requires_dept_head_or_admin(self):
         self._auth_as_field_officer()
         res = self.client.patch(
@@ -575,7 +575,7 @@ class AssignmentAndPermissionsValidationTests(CivicFixAPITestBase):
         self.assertTrue(Notification.objects.filter(recipient=self.citizen1, type="assigned").exists())
 
 
-class MapAndLookupValidationTests(CivicFixAPITestBase):
+class MapAndLookupValidationTests(CMSAPITestBase):
     def test_map_endpoint_public(self):
         # Should not require authentication.
         self.client = APIClient()
@@ -606,7 +606,7 @@ class MapAndLookupValidationTests(CivicFixAPITestBase):
         self.assertTrue(any(row["id"] == self.dept.id for row in rows))
 
 
-class NotificationsValidationTests(CivicFixAPITestBase):
+class NotificationsValidationTests(CMSAPITestBase):
     def test_unread_count(self):
         self._auth_as_citizen1()
         res = self.client.get("/api/notifications/unread/")
@@ -630,7 +630,7 @@ class NotificationsValidationTests(CivicFixAPITestBase):
         self.assertEqual(Notification.objects.filter(recipient=self.citizen2, is_read=False).count(), 1)
 
 
-class AnalyticsValidationTests(CivicFixAPITestBase):
+class AnalyticsValidationTests(CMSAPITestBase):
     def test_analytics_requires_auth(self):
         res = self.client.get("/api/analytics/summary/")
         self.assertEqual(res.status_code, 401)
@@ -670,7 +670,7 @@ class AnalyticsValidationTests(CivicFixAPITestBase):
         self.assertIsInstance(res.json(), list)
 
 
-class ComplaintFilterValidationTests(CivicFixAPITestBase):
+class ComplaintFilterValidationTests(CMSAPITestBase):
     @override_settings(DEBUG=False)
     def test_created_after_invalid_date_returns_400(self):
         self._auth_as_citizen1()

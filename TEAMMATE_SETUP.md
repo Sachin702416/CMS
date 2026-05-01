@@ -1,4 +1,4 @@
-# CivicFix 311 - Setup Guide for Teammates
+# CMS - Setup Guide for Teammates
 
 **You received this project as a ZIP file. Follow these steps to run it on your machine.**
 
@@ -31,9 +31,9 @@ Before starting, install these tools:
 
 ### **Step 1: Extract the ZIP**
 
-Extract `civicfix.zip` to a folder, for example:
+Extract `CMS.zip` to a folder, for example:
 ```
-C:\Users\YourName\Projects\civicfix\
+C:\Users\YourName\Projects\CMS\
 ```
 
 ---
@@ -52,7 +52,7 @@ Open **Command Prompt** or **PowerShell** and run:
 
 ```bash
 # Navigate to the project folder
-cd C:\Users\YourName\Projects\civicfix
+cd C:\Users\YourName\Projects\CMS
 
 # Go to backend folder
 cd backend
@@ -82,7 +82,7 @@ Open **NEW Command Prompt** window (keep the first one open):
 
 ```bash
 # Navigate to project root
-cd C:\Users\YourName\Projects\civicfix
+cd C:\Users\YourName\Projects\CMS
 
 # Start only the database container
 docker-compose up -d db
@@ -94,7 +94,7 @@ timeout /t 10
 docker ps
 ```
 
-You should see a container named **`civicfix-db`** running.
+You should see a container named **`CMS-db`** running.
 
 ---
 
@@ -131,7 +131,7 @@ Open **THIRD Command Prompt** window:
 
 ```bash
 # Navigate to frontend folder
-cd C:\Users\YourName\Projects\civicfix\frontend
+cd C:\Users\YourName\Projects\CMS\frontend
 
 # Install Node packages (takes 3-5 minutes)
 npm install
@@ -160,7 +160,7 @@ You should now have **3 Command Prompts open**:
 2. ✅ **Frontend** - Running React on port 3000  
 3. ✅ **Docker** - (can close this one)
 
-**Browser should show:** CivicFix landing page at http://localhost:3000
+**Browser should show:** CMS landing page at http://localhost:3000
 
 ---
 
@@ -231,20 +231,20 @@ Next time you want to run the project:
 
 ### **Terminal 1 - Backend:**
 ```bash
-cd C:\Users\YourName\Projects\civicfix\backend
+cd C:\Users\YourName\Projects\CMS\backend
 venv\Scripts\activate
 python manage.py runserver
 ```
 
 ### **Terminal 2 - Frontend:**
 ```bash
-cd C:\Users\YourName\Projects\civicfix\frontend
+cd C:\Users\YourName\Projects\CMS\frontend
 npm start
 ```
 
 ### **Terminal 3 - Database:**
 ```bash
-cd C:\Users\YourName\Projects\civicfix
+cd C:\Users\YourName\Projects\CMS
 docker-compose up -d db
 ```
 
@@ -320,12 +320,12 @@ docker-compose logs db
 ## 📁 Project Structure (What's What)
 
 ```
-civicfix/
+CMS/
 ├── backend/               ← Django API (Python)
 │   ├── manage.py         ← Main Django command tool
 │   ├── requirements.txt  ← Python dependencies
 │   ├── .env             ← Database credentials (create this)
-│   └── civicfix/        ← Main Django project
+│   └── CMS/        ← Main Django project
 ├── frontend/             ← React app (JavaScript)
 │   ├── package.json     ← Node.js dependencies
 │   ├── .env            ← API URL config (create this)
@@ -343,9 +343,9 @@ civicfix/
 **Database:**
 - Host: `localhost`
 - Port: `5432`
-- Database: `civicfix_db`
-- Username: `civicfix_user`
-- Password: `civicfix_pass`
+- Database: `CMS_db`
+- Username: `CMS_user`
+- Password: `CMS_pass`
 
 **Admin Account:**
 - Create using `python manage.py createsuperuser`
@@ -484,4 +484,4 @@ docker-compose up -d db
 
 **Good luck! 🚀**
 
-If you see the CivicFix landing page, you did it right! 🎉
+If you see the CMS landing page, you did it right! 🎉

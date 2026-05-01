@@ -1,4 +1,4 @@
-# Multi-stage build for CivicFix Frontend
+# Multi-stage build for CMS Frontend
 FROM node:18-alpine as build
 
 WORKDIR /app

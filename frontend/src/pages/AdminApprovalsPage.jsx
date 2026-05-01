@@ -1,246 +1,82 @@
 import { useState, useEffect } from 'react';
 import { authAPI } from '../services/api';
 import toast from 'react-hot-toast';
-import { formatRelative } from '../utils/dateFormatter';
 
-const ROLE_ICONS = {
-  field_officer: '👮',
-  dept_head: '🏢'
-};
-
-const ROLE_LABELS = {
-  field_officer: 'Field Officer',
-  dept_head: 'Dept Head'
-};
+const DUMMY_PENDING = [
+  { id: 4, first_name: 'Priya', last_name: 'Singh', email: 'priya@example.com', role: 'field_officer', department: { name: 'Water Department' }, date_joined: '2026-03-13' },
+  { id: 5, first_name: 'Amit', last_name: 'Patel', email: 'amit@example.com', role: 'dept_head', department: { name: 'Sanitation' }, date_joined: '2026-03-14' },
+];
 
 export default function AdminApprovalsPage() {
-  const [approvals, setApprovals] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [rejectModal, setRejectModal] = useState(null); // { user: {...}, show: boolean }
-  const [rejectReason, setRejectReason] = useState('');
-  const [actionLoading, setActionLoading] = useState(false);
+  const [pending, setPending] = useState(DUMMY_PENDING);
+  const [loading, setLoading] = useState(false);
+  const [rejectModal, setRejectModal] = useState({ open: false, id: null, reason: '' });
 
-  const loadApprovals = async () => {
-    setLoading(true);
-    try {
-      const { data } = await authAPI.getPendingApprovals();
-      const list = data.results || data;
-      setApprovals(Array.isArray(list) ? list : []);
-    } catch (err) {
-      toast.error('Failed to load pending approvals');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const load = async () => { setLoading(true); try { const { data } = await authAPI.getPendingApprovals(); if (data?.length) setPending(data); } catch {} setLoading(false); };
+  useEffect(() => { load(); }, []);
 
-  useEffect(() => {
-    loadApprovals();
-  }, []);
-
-  const handleApprove = async (user) => {
-    if (actionLoading) return;
-
-    setActionLoading(true);
-    try {
-      await authAPI.approveUser(user.id);
-      toast.success(`${user.first_name} ${user.last_name} approve ho gaya!`);
-
-      // Remove from list with animation
-      setApprovals(prev => prev.filter(u => u.id !== user.id));
-    } catch (err) {
-      toast.error('Failed to approve user');
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const openRejectModal = (user) => {
-    setRejectModal({ user, show: true });
-    setRejectReason('');
-  };
-
-  const closeRejectModal = () => {
-    setRejectModal(null);
-    setRejectReason('');
-  };
-
-  const confirmReject = async () => {
-    if (!rejectModal || actionLoading) return;
-
-    setActionLoading(true);
-    try {
-      await authAPI.rejectUser(rejectModal.user.id, rejectReason);
-      toast.success('Request reject kar diya');
-
-      // Remove from list
-      setApprovals(prev => prev.filter(u => u.id !== rejectModal.user.id));
-      closeRejectModal();
-    } catch (err) {
-      toast.error('Failed to reject user');
-    } finally {
-      setActionLoading(false);
-    }
-  };
+  const handleApprove = async (id) => { try { await authAPI.approveUser(id); toast.success('User approved'); setPending(prev => prev.filter(u => u.id !== id)); } catch { toast.error('Approval failed'); } };
+  const handleReject = async () => { if (!rejectModal.reason) return toast.error('Please provide a reason'); try { await authAPI.rejectUser(rejectModal.id, rejectModal.reason); toast.success('User rejected'); setPending(prev => prev.filter(u => u.id !== rejectModal.id)); setRejectModal({ open: false, id: null, reason: '' }); } catch { toast.error('Rejection failed'); } };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0">
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 py-6 bg-white border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold text-brand-navy">Pending Approvals</h2>
-            {approvals.length > 0 && (
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
-                {approvals.length}
-              </span>
-            )}
-          </div>
-          <p className="text-sm text-slate-500 mt-1">
-            Field Officers and Department Heads waiting for approval
-          </p>
-        </div>
+    <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
+      <header className="mb-8">
+        <h2 className="text-3xl font-bold text-white tracking-tight">Pending Approvals</h2>
+        <p className="text-slate-400 mt-1">Review requests for department access</p>
       </header>
 
-      {/* Content */}
-      <section className="flex-1 overflow-y-auto px-6 py-6">
-        {loading ? (
-          <div className="flex items-center justify-center py-16">
-            <span className="material-symbols-outlined animate-spin text-3xl text-brand-navy">
-              progress_activity
-            </span>
-          </div>
-        ) : approvals.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4 text-4xl">
-              ✅
-            </div>
-            <h3 className="text-xl font-semibold text-slate-700 mb-2">Sab clear hai!</h3>
-            <p className="text-slate-500">Koi pending approval nahi.</p>
-          </div>
-        ) : (
-          <div className="max-w-4xl space-y-4">
-            {approvals.map((user) => (
-              <div
-                key={user.id}
-                className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  {/* User Info */}
-                  <div className="flex items-start gap-4 flex-1">
-                    <div className="w-12 h-12 rounded-full bg-brand-navy flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
-                      {(user.first_name?.[0] || user.username?.[0] || '?').toUpperCase()}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-lg font-semibold text-slate-800">
-                          {user.first_name} {user.last_name}
-                        </h3>
-                        <span className="text-xs text-slate-400">
-                          {formatRelative(user.date_joined || user.created_at)}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 mb-3">
-                        <span>@{user.username}</span>
-                        <span>•</span>
-                        <span>{user.email}</span>
-                        {user.phone && (
-                          <>
-                            <span>•</span>
-                            <span className="flex items-center gap-1">
-                              <span className="material-symbols-outlined text-sm">phone</span>
-                              {user.phone}
-                            </span>
-                          </>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3">
-                        <div>
-                          <span className="text-xs text-slate-500 font-semibold">Role:</span>
-                          <span className="ml-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                            <span>{ROLE_ICONS[user.role]}</span>
-                            <span>{ROLE_LABELS[user.role] || user.role}</span>
-                          </span>
-                        </div>
-
-                        {user.department_name && (
-                          <div>
-                            <span className="text-xs text-slate-500 font-semibold">Dept:</span>
-                            <span className="ml-2 text-sm text-slate-700">{user.department_name}</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex gap-2 flex-shrink-0">
-                    <button
-                      onClick={() => handleApprove(user)}
-                      disabled={actionLoading}
-                      className="flex items-center gap-1.5 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium text-sm disabled:opacity-50"
-                    >
-                      <span className="material-symbols-outlined text-sm">check_circle</span>
-                      Approve
-                    </button>
-
-                    <button
-                      onClick={() => openRejectModal(user)}
-                      disabled={actionLoading}
-                      className="flex items-center gap-1.5 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors font-medium text-sm disabled:opacity-50"
-                    >
-                      <span className="material-symbols-outlined text-sm">cancel</span>
-                      Reject
-                    </button>
+      {loading ? (
+        <div className="flex justify-center py-12"><div className="spinner" /></div>
+      ) : pending.length === 0 ? (
+        <div className="glass-panel p-16 rounded-3xl text-center border-dashed border-2 border-white/10">
+          <div className="w-20 h-20 bg-dark-800 rounded-full flex items-center justify-center mx-auto mb-6"><span className="material-symbols-outlined text-4xl text-green-400">task_alt</span></div>
+          <h3 className="text-xl font-bold text-white mb-2">All caught up!</h3>
+          <p className="text-slate-400 max-w-sm mx-auto">There are no pending approval requests at the moment.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {pending.map((u) => (
+            <div key={u.id} className="glass-panel p-6 md:p-8 rounded-3xl relative overflow-hidden group hover:-translate-y-1 transition-all duration-300">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none group-hover:bg-primary/10 transition-colors"></div>
+              
+              <div className="flex justify-between items-start mb-6 relative z-10">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center text-white font-bold text-lg border border-primary/30 shadow-glow-primary">{u.first_name?.[0]}{u.last_name?.[0]}</div>
+                  <div>
+                    <h3 className="text-xl font-bold text-white">{u.first_name} {u.last_name}</h3>
+                    <p className="text-sm text-slate-400">{u.email}</p>
                   </div>
                 </div>
+                <div className="text-right">
+                  <span className="inline-flex px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded border bg-primary/10 text-primary border-primary/20 mb-1">{u.role.replace('_', ' ')}</span>
+                  <p className="text-[10px] text-slate-500 font-mono block">{u.date_joined?.slice(0,10)}</p>
+                </div>
               </div>
-            ))}
-          </div>
-        )}
-      </section>
 
-      {/* Reject Modal */}
-      {rejectModal?.show && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-            <h3 className="text-xl font-bold text-slate-800 mb-2">
-              Reject {rejectModal.user.first_name} {rejectModal.user.last_name}?
-            </h3>
-            <p className="text-sm text-slate-600 mb-4">
-              User will be notified that their registration was rejected.
-            </p>
+              <div className="bg-dark-900/50 p-4 rounded-xl border border-white/5 mb-6 relative z-10">
+                <p className="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">Requested Department</p>
+                <p className="font-medium text-slate-200">{u.department?.name || '—'}</p>
+              </div>
 
-            <div className="mb-6">
-              <label className="block text-sm font-semibold text-slate-700 mb-2">
-                Reason (optional):
-              </label>
-              <textarea
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none"
-                rows={3}
-                placeholder="Enter rejection reason..."
-                value={rejectReason}
-                onChange={(e) => setRejectReason(e.target.value)}
-              />
+              <div className="flex gap-4 relative z-10">
+                <button onClick={() => setRejectModal({ open: true, id: u.id, reason: '' })} className="flex-1 btn-glass text-red-400 hover:text-red-300 hover:bg-red-500/10 border-red-500/20 py-3">Reject Request</button>
+                <button onClick={() => handleApprove(u.id)} className="flex-1 btn-primary py-3 flex items-center justify-center gap-2 shadow-glow-primary bg-indigo-600 hover:bg-indigo-500"><span className="material-symbols-outlined text-[20px]">check_circle</span> Approve</button>
+              </div>
             </div>
+          ))}
+        </div>
+      )}
 
-            <div className="flex gap-3 justify-end">
-              <button
-                onClick={closeRejectModal}
-                disabled={actionLoading}
-                className="px-4 py-2 text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors font-medium disabled:opacity-50"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmReject}
-                disabled={actionLoading}
-                className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors font-medium disabled:opacity-50"
-              >
-                {actionLoading ? 'Rejecting...' : 'Confirm Reject'}
-              </button>
+      {rejectModal.open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-dark-900/80 backdrop-blur-sm animate-fade-in"></div>
+          <div className="glass-panel p-6 md:p-8 rounded-3xl w-full max-w-md relative z-10 animate-slide-up shadow-2xl border-white/10 border">
+            <h3 className="text-xl font-bold text-white mb-2">Reject Request</h3>
+            <p className="text-sm text-slate-400 mb-6">Please provide a reason for rejecting this user's registration request. They will be notified via email.</p>
+            <textarea className="glass-input w-full h-32 mb-6 resize-none" placeholder="Reason for rejection..." value={rejectModal.reason} onChange={(e) => setRejectModal(prev => ({ ...prev, reason: e.target.value }))} />
+            <div className="flex gap-4">
+              <button onClick={() => setRejectModal({ open: false, id: null, reason: '' })} className="flex-1 btn-glass py-3">Cancel</button>
+              <button onClick={handleReject} className="flex-1 btn-primary bg-red-500 hover:bg-red-400 py-3 shadow-[0_0_20px_rgba(239,68,68,0.4)]">Confirm Rejection</button>
             </div>
           </div>
         </div>

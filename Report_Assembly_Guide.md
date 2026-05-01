@@ -2,7 +2,7 @@
 
 ## 📁 Files Created
 
-1. **BTech_Project_Report_CivicFix.md** - Chapters 1-3
+1. **BTech_Project_Report_CMS.md** - Chapters 1-3
 2. **BTech_Report_Chapters_4_to_8.md** - Chapters 4-8 + References + Appendices
 3. **Report_Diagrams.md** - All 15+ diagrams
 4. **This file** - Assembly instructions
@@ -33,14 +33,14 @@ Open the BTech Project-II report template (`.docx` file) you downloaded.
 - Add any specific people you want to thank
 
 **Abstract:**
-- Copy from `BTech_Project_Report_CivicFix.md`
+- Copy from `BTech_Project_Report_CMS.md`
 - No changes needed - it's complete
 
 ---
 
 ### STEP 3: Copy Chapter Content
 
-#### From `BTech_Project_Report_CivicFix.md`:
+#### From `BTech_Project_Report_CMS.md`:
 1. **Chapter 1: Introduction** (Complete)
    - Section 1.1 through 1.5
    - Copy as-is
@@ -114,7 +114,7 @@ Open the BTech Project-II report template (`.docx` file) you downloaded.
 
 ### STEP 5: Take Screenshots
 
-Run your CivicFix application and capture these screenshots:
+Run your CMS application and capture these screenshots:
 
 #### Screenshot Checklist:
 
@@ -465,4 +465,4 @@ Just ask! I'm here to help you create the best possible report.
 
 **Created:** April 2026  
 **For:** BTech CSE Project-II  
-**Project:** CivicFix 311 - Smart Civic Complaint Portal
+**Project:** CMS - Smart Civic Complaint Portal

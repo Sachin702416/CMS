@@ -6,7 +6,7 @@
 
 ### 4.1.1 Architectural Pattern
 
-CivicFix 311 follows a **three-tier architecture** pattern, separating concerns into presentation, business logic, and data layers:
+CMS follows a **three-tier architecture** pattern, separating concerns into presentation, business logic, and data layers:
 
 **Tier 1: Presentation Layer (Frontend)**
 - React-based single-page application (SPA)
@@ -193,12 +193,12 @@ The system implements REST (Representational State Transfer) principles:
 ### 5.2.2 Project Structure
 
 ```
-civicfix/
+CMS/
 ├── backend/
 │   ├── manage.py
 │   ├── requirements.txt
 │   ├── .env.example
-│   ├── civicfix/              # Django project
+│   ├── CMS/              # Django project
 │   │   ├── settings.py
 │   │   ├── settings_prod.py
 │   │   ├── urls.py
@@ -571,7 +571,7 @@ def toggle_upvote(request, pk):
 
 ### 5.4.4 Settings Configuration
 
-**Key Settings (`civicfix/settings.py`):**
+**Key Settings (`CMS/settings.py`):**
 
 ```python
 AUTH_USER_MODEL = 'users.User'
@@ -620,9 +620,9 @@ CORS_ALLOWED_ORIGINS = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DB_NAME', 'civicfix_db'),
-        'USER': os.getenv('DB_USER', 'civicfix_user'),
-        'PASSWORD': os.getenv('DB_PASSWORD', 'civicfix_pass'),
+        'NAME': os.getenv('DB_NAME', 'CMS_db'),
+        'USER': os.getenv('DB_USER', 'CMS_user'),
+        'PASSWORD': os.getenv('DB_PASSWORD', 'CMS_pass'),
         'HOST': os.getenv('DB_HOST', 'localhost'),
         'PORT': os.getenv('DB_PORT', '5432'),
     }
@@ -985,7 +985,7 @@ COPY . .
 RUN python manage.py collectstatic --noinput
 
 # Run Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "civicfix.wsgi:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "CMS.wsgi:application"]
 ```
 
 **Frontend Dockerfile (Multi-stage):**
@@ -1019,9 +1019,9 @@ services:
   postgres:
     image: postgres:14-alpine
     environment:
-      POSTGRES_DB: civicfix_db
-      POSTGRES_USER: civicfix_user
-      POSTGRES_PASSWORD: civicfix_pass
+      POSTGRES_DB: CMS_db
+      POSTGRES_USER: CMS_user
+      POSTGRES_PASSWORD: CMS_pass
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -1031,9 +1031,9 @@ services:
     build: ./backend
     environment:
       DB_HOST: postgres
-      DB_NAME: civicfix_db
-      DB_USER: civicfix_user
-      DB_PASSWORD: civicfix_pass
+      DB_NAME: CMS_db
+      DB_USER: CMS_user
+      DB_PASSWORD: CMS_pass
     depends_on:
       - postgres
     ports:
@@ -1084,7 +1084,7 @@ volumes:
 
 ## 6.1 Testing Strategy
 
-The testing approach for CivicFix 311 follows a multi-layered strategy to ensure system reliability, correctness, and user satisfaction.
+The testing approach for CMS follows a multi-layered strategy to ensure system reliability, correctness, and user satisfaction.
 
 ### 6.1.1 Testing Levels
 
@@ -1625,7 +1625,7 @@ class ComplaintAPITest(APITestCase):
 
 ### 7.5.1 Competitive Analysis
 
-| Feature | CivicFix 311 | MyBMC (Mumbai) | BBMP Sahaya (Bangalore) | SeeClickFix (USA) |
+| Feature | CMS | MyBMC (Mumbai) | BBMP Sahaya (Bangalore) | SeeClickFix (USA) |
 |---------|--------------|----------------|-------------------------|-------------------|
 | Public complaint visibility | ✅ Yes | ❌ No | ❌ No | ✅ Yes |
 | Interactive map | ✅ Yes | ❌ No | ❌ No | ✅ Yes |
@@ -1638,7 +1638,7 @@ class ComplaintAPITest(APITestCase):
 | Modern tech stack | ✅ Django 6 + React 18 | ⚠️ Legacy | ⚠️ Legacy | ✅ Modern |
 | Cost | ✅ Free (open) | N/A | N/A | 💰 Paid |
 
-**Key Advantages of CivicFix 311:**
+**Key Advantages of CMS:**
 1. Combines international best practices with India-specific features
 2. Modern, maintainable tech stack
 3. Comprehensive analytics out-of-box
@@ -1652,7 +1652,7 @@ class ComplaintAPITest(APITestCase):
 
 ## 8.1 Conclusion
 
-The CivicFix 311 project successfully demonstrates a comprehensive, modern solution to the long-standing problem of civic complaint management in Indian cities. Through the integration of contemporary web technologies and user-centric design principles, this system addresses the critical gap between citizens and municipal governance.
+The CMS project successfully demonstrates a comprehensive, modern solution to the long-standing problem of civic complaint management in Indian cities. Through the integration of contemporary web technologies and user-centric design principles, this system addresses the critical gap between citizens and municipal governance.
 
 ### 8.1.1 Objectives Achieved
 
@@ -1899,17 +1899,17 @@ While the current system is production-ready, several enhancements can extend it
 
 ## 8.5 Final Remarks
 
-CivicFix 311 represents a significant step toward modernizing civic infrastructure management in Indian cities. By combining international best practices from 311 systems with India-specific requirements like ward-based administration, the project delivers a solution that is both globally informed and locally relevant.
+CMS represents a significant step toward modernizing civic infrastructure management in Indian cities. By combining international best practices from 311 systems with India-specific requirements like ward-based administration, the project delivers a solution that is both globally informed and locally relevant.
 
 The system's technical foundation—Django REST Framework, React, PostgreSQL, and Docker—ensures maintainability and scalability. The emphasis on transparency, community engagement, and data-driven decision-making aligns with contemporary e-governance principles and Smart Cities initiatives.
 
 Beyond its immediate utility as a complaint management tool, this project demonstrates that well-engineered software can bridge the gap between citizens and government, foster accountability, and contribute to improved urban quality of life.
 
-As cities continue to grow and digital literacy expands, systems like CivicFix 311 will become essential infrastructure—not just for complaint management, but as platforms for civic dialogue, participatory governance, and data-informed urban planning.
+As cities continue to grow and digital literacy expands, systems like CMS will become essential infrastructure—not just for complaint management, but as platforms for civic dialogue, participatory governance, and data-informed urban planning.
 
 The journey from problem identification to production deployment has been both challenging and rewarding, offering hands-on experience with full-stack development, database design, API architecture, and user-centered design. The knowledge gained extends beyond specific technologies to encompass the broader principles of building systems that serve real human needs.
 
-CivicFix 311 is not just a project; it is a proof of concept that modern web technologies, when thoughtfully applied, can make governance more accessible, transparent, and effective.
+CMS is not just a project; it is a proof of concept that modern web technologies, when thoughtfully applied, can make governance more accessible, transparent, and effective.
 
 ---
 ---
@@ -1993,7 +1993,7 @@ backend/
 ├── Dockerfile                     # Production container
 ├── .dockerignore                  # Docker build exclusions
 │
-├── civicfix/                      # Django project directory
+├── CMS/                      # Django project directory
 │   ├── __init__.py
 │   ├── settings.py                # Development settings
 │   ├── settings_prod.py           # Production settings
@@ -2128,7 +2128,7 @@ frontend/
 ```bash
 # 1. Clone repository
 git clone <repository-url>
-cd civicfix/backend
+cd CMS/backend
 
 # 2. Create virtual environment
 python -m venv venv
@@ -2145,9 +2145,9 @@ pip install -r requirements.txt
 # 5. Create PostgreSQL database
 # Using psql:
 psql -U postgres
-CREATE DATABASE civicfix_db;
-CREATE USER civicfix_user WITH PASSWORD 'civicfix_pass';
-GRANT ALL PRIVILEGES ON DATABASE civicfix_db TO civicfix_user;
+CREATE DATABASE CMS_db;
+CREATE USER CMS_user WITH PASSWORD 'CMS_pass';
+GRANT ALL PRIVILEGES ON DATABASE CMS_db TO CMS_user;
 \q
 
 # 6. Configure environment
@@ -2192,7 +2192,7 @@ Frontend will open at `http://localhost:3000`
 
 ```bash
 # 1. Navigate to project root
-cd civicfix/
+cd CMS/
 
 # 2. Build and start all services
 docker-compose up -d
@@ -2217,7 +2217,7 @@ Access the application:
 **Issue: PostgreSQL connection error**
 ```
 Solution: Ensure PostgreSQL is running and credentials in .env are correct
-Check: psql -U civicfix_user -d civicfix_db
+Check: psql -U CMS_user -d CMS_db
 ```
 
 **Issue: Port 3000 or 8000 already in use**

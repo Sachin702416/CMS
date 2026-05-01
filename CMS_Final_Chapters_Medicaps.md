@@ -1,4 +1,4 @@
-# CIVICFIX 311 - FINAL CHAPTERS (MEDICAPS FORMAT)
+# CMS - FINAL CHAPTERS (MEDICAPS FORMAT)
 
 ## Continuation of Chapter 3 and Chapters 4-7
 
@@ -6,7 +6,7 @@
 
 ## **3.4 Data Flow Diagrams**
 
-Data Flow Diagrams (DFD) represent the flow of data through the CivicFix system, showing how data is processed, stored, and transmitted between different components.
+Data Flow Diagrams (DFD) represent the flow of data through the CMS system, showing how data is processed, stored, and transmitted between different components.
 
 ### **3.4.1 DFD Level 0 (Context Diagram)**
 
@@ -15,7 +15,7 @@ Data Flow Diagrams (DFD) represent the flow of data through the CivicFix system,
                     |                  |
          Citizens --|                  |-- Notifications
                     |                  |
-    Civic Officers--|   CIVICFIX 311   |-- Reports/Analytics
+    Civic Officers--|   CMS   |-- Reports/Analytics
                     |     SYSTEM       |
    Administrators --|                  |-- Email Alerts
                     |                  |
@@ -32,7 +32,7 @@ Data Flow Diagrams (DFD) represent the flow of data through the CivicFix system,
 
 **Description:**
 - **External Entities:** Citizens, Civic Officers, Administrators, Supervisors
-- **Process:** CivicFix 311 System (single process)
+- **Process:** CMS System (single process)
 - **Data Flows:** User inputs, notifications, reports, analytics
 
 ### **3.4.2 DFD Level 1 (Main Processes)**
@@ -112,7 +112,7 @@ graph TD
 
 ## **3.5 Entity Relationship Diagram**
 
-The Entity Relationship Diagram (ERD) shows the logical structure of the CivicFix database, illustrating entities, attributes, and relationships.
+The Entity Relationship Diagram (ERD) shows the logical structure of the CMS database, illustrating entities, attributes, and relationships.
 
 ```mermaid
 erDiagram
@@ -229,7 +229,7 @@ erDiagram
 
 ## **3.6 Database Design**
 
-The CivicFix database is designed using PostgreSQL 14 with normalization up to 3NF to ensure data integrity and minimize redundancy.
+The CMS database is designed using PostgreSQL 14 with normalization up to 3NF to ensure data integrity and minimize redundancy.
 
 ### **3.6.1 Table Schemas**
 
@@ -419,7 +419,7 @@ ALTER TABLE notifications
 
 ## **3.7 Module Description**
 
-CivicFix is organized into modular components for maintainability and scalability.
+CMS is organized into modular components for maintainability and scalability.
 
 ### **3.7.1 Backend Modules (Django Apps)**
 
@@ -597,7 +597,7 @@ CivicFix is organized into modular components for maintainability and scalabilit
 
 ```
 +------------------------------------------------------------------+
-|  LOGO    CivicFix 311         Home | About | Login | Register   |
+|  LOGO    CMS         Home | About | Login | Register   |
 +------------------------------------------------------------------+
 |                                                                  |
 |              Make Your City Better                               |
@@ -1006,7 +1006,7 @@ Cloud Platform: AWS / Google Cloud / DigitalOcean
 - DNS: Route 53 / Cloud DNS
 - Monitoring: CloudWatch / Stackdriver
 
-Domain: https://civicfix.example.com
+Domain: https://CMS.example.com
 ```
 
 ### **3.10.3 Docker Configuration**
@@ -1021,8 +1021,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
-      POSTGRES_DB: civicfix
-      POSTGRES_USER: civicfix_user
+      POSTGRES_DB: CMS
+      POSTGRES_USER: CMS_user
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "5432:5432"
@@ -1045,7 +1045,7 @@ services:
       - db
       - redis
     environment:
-      - DATABASE_URL=postgresql://civicfix_user:${DB_PASSWORD}@db:5432/civicfix
+      - DATABASE_URL=postgresql://CMS_user:${DB_PASSWORD}@db:5432/CMS
       - REDIS_URL=redis://redis:6379/0
 
   frontend:
@@ -1082,7 +1082,7 @@ volumes:
 
 ## **4.1 Implementation**
 
-The CivicFix system was implemented using modern web technologies and industry best practices, following an Agile development methodology with iterative sprints.
+The CMS system was implemented using modern web technologies and industry best practices, following an Agile development methodology with iterative sprints.
 
 ### **4.1.1 Development Environment Setup**
 
@@ -1890,8 +1890,8 @@ UAT was conducted with 25 participants (15 citizens, 7 civic officers, 3 adminis
 **Deployment Steps:**
 ```bash
 # 1. Clone repository
-git clone https://github.com/username/civicfix.git
-cd civicfix
+git clone https://github.com/username/CMS.git
+cd CMS
 
 # 2. Build Docker images
 docker-compose -f docker-compose.prod.yml build
@@ -1913,7 +1913,7 @@ docker-compose -f docker-compose.prod.yml ps
 
 **GitHub Actions Workflow:**
 ```yaml
-name: CivicFix CI/CD
+name: CMS CI/CD
 
 on:
   push:
@@ -2000,7 +2000,7 @@ jobs:
 
 ## **5.1 System Overview**
 
-The CivicFix 311 system was successfully developed and deployed as a full-stack web application that enables citizens to report civic issues and allows municipal authorities to manage and resolve complaints efficiently. The system demonstrates a robust three-tier architecture with Django backend, React frontend, and PostgreSQL database, all containerized using Docker for easy deployment.
+The CMS system was successfully developed and deployed as a full-stack web application that enables citizens to report civic issues and allows municipal authorities to manage and resolve complaints efficiently. The system demonstrates a robust three-tier architecture with Django backend, React frontend, and PostgreSQL database, all containerized using Docker for easy deployment.
 
 ## **5.2 Functional Results**
 
@@ -2248,7 +2248,7 @@ The CivicFix 311 system was successfully developed and deployed as a full-stack 
 
 #### **Table 19: Feature Comparison**
 
-| Feature | CivicFix | SeeClickFix | Swachhata App | Local Govt Portal |
+| Feature | CMS | SeeClickFix | Swachhata App | Local Govt Portal |
 |---------|----------|-------------|---------------|-------------------|
 | Web Access | ✅ | ✅ | ❌ | ✅ |
 | Mobile Responsive | ✅ | ✅ | ✅ | ⚠️ Partial |
@@ -2261,7 +2261,7 @@ The CivicFix 311 system was successfully developed and deployed as a full-stack 
 | Open Source | ✅ | ❌ | ❌ | ❌ |
 | Cost | Free | Paid | Free | Free |
 
-**Advantages of CivicFix:**
+**Advantages of CMS:**
 1. Comprehensive analytics (free)
 2. Better UI/UX
 3. Open-source (customizable)
@@ -2270,7 +2270,7 @@ The CivicFix 311 system was successfully developed and deployed as a full-stack 
 
 ### **5.7.2 Performance Comparison**
 
-| Metric | CivicFix | Industry Avg | Status |
+| Metric | CMS | Industry Avg | Status |
 |--------|----------|--------------|--------|
 | Page Load Time | 1.8s | 3.2s | ✅ 44% faster |
 | API Response | 280ms | 450ms | ✅ 38% faster |
@@ -2281,7 +2281,7 @@ The CivicFix 311 system was successfully developed and deployed as a full-stack 
 
 ### **5.8.1 Achievements**
 
-The CivicFix 311 system successfully achieves its primary objectives:
+The CMS system successfully achieves its primary objectives:
 
 1. **Accessibility:** Citizens can easily report issues from anywhere, anytime
 2. **Transparency:** Real-time status tracking builds trust
@@ -2375,7 +2375,7 @@ The system is ready for deployment in:
 
 ## **6.1 Summary of Work**
 
-This project successfully designed, developed, and deployed **CivicFix 311**, a comprehensive civic complaint management system that bridges the communication gap between citizens and municipal authorities. The system leverages modern web technologies to provide an accessible, transparent, and efficient platform for reporting and resolving civic issues.
+This project successfully designed, developed, and deployed **CMS**, a comprehensive civic CMS that bridges the communication gap between citizens and municipal authorities. The system leverages modern web technologies to provide an accessible, transparent, and efficient platform for reporting and resolving civic issues.
 
 ### **6.1.1 Key Accomplishments**
 
@@ -2434,7 +2434,7 @@ This project successfully designed, developed, and deployed **CivicFix 311**, a 
 
 The project successfully achieved all stated objectives:
 
-✅ **Objective 1:** Develop a web-based complaint management system  
+✅ **Objective 1:** Develop a web-based CMS  
 **Achievement:** Full-featured web application operational
 
 ✅ **Objective 2:** Enable citizens to report civic issues easily  
@@ -2573,7 +2573,7 @@ The project successfully achieved all stated objectives:
 
 ## **6.5 Concluding Remarks**
 
-The CivicFix 311 project represents a comprehensive solution to a pressing societal need: efficient civic complaint management. By leveraging modern web technologies and user-centered design principles, the system demonstrates that technology can meaningfully bridge the gap between citizens and government.
+The CMS project represents a comprehensive solution to a pressing societal need: efficient civic complaint management. By leveraging modern web technologies and user-centered design principles, the system demonstrates that technology can meaningfully bridge the gap between citizens and government.
 
 The project successfully delivers a production-ready application that is:
 - **Accessible:** Easy to use for both citizens and officials
@@ -2583,11 +2583,11 @@ The project successfully delivers a production-ready application that is:
 - **Secure:** Industry-standard security practices implemented
 - **Maintainable:** Clean code, comprehensive tests, thorough documentation
 
-Beyond its technical merits, CivicFix embodies the potential of civic technology to enhance democratic participation, promote government accountability, and improve urban quality of life. The positive UAT results (4.6/5.0 satisfaction, 72 NPS) validate the system's real-world viability.
+Beyond its technical merits, CMS embodies the potential of civic technology to enhance democratic participation, promote government accountability, and improve urban quality of life. The positive UAT results (4.6/5.0 satisfaction, 72 NPS) validate the system's real-world viability.
 
-As cities worldwide embrace digital transformation and Smart City initiatives, platforms like CivicFix will play an increasingly critical role in fostering responsive, citizen-centric governance. This project lays a foundation for that future.
+As cities worldwide embrace digital transformation and Smart City initiatives, platforms like CMS will play an increasingly critical role in fostering responsive, citizen-centric governance. This project lays a foundation for that future.
 
-**The ultimate measure of success will be realized when CivicFix is deployed at scale and citizens experience tangible improvements in their urban environment—cleaner streets, safer neighborhoods, and more responsive government.**
+**The ultimate measure of success will be realized when CMS is deployed at scale and citizens experience tangible improvements in their urban environment—cleaner streets, safer neighborhoods, and more responsive government.**
 
 ---
 
@@ -2595,7 +2595,7 @@ As cities worldwide embrace digital transformation and Smart City initiatives, p
 
 ## **7.1 Planned Enhancements**
 
-The current implementation of CivicFix provides a solid foundation, but several enhancements can further improve functionality, user experience, and impact.
+The current implementation of CMS provides a solid foundation, but several enhancements can further improve functionality, user experience, and impact.
 
 ### **7.1.1 Short-Term Enhancements (3-6 months)**
 
@@ -2856,7 +2856,7 @@ The current implementation of CivicFix provides a solid foundation, but several 
 ### **7.2.3 Policy Research**
 
 **1. Governance Models:**
-- How can platforms like CivicFix influence policy?
+- How can platforms like CMS influence policy?
 - Comparative study across different cities
 - Best practices for municipal adoption
 
@@ -2903,26 +2903,26 @@ The current implementation of CivicFix provides a solid foundation, but several 
 
 ## **7.4 Potential Spin-offs**
 
-### **7.4.1 CivicFix for Different Domains**
+### **7.4.1 CMS for Different Domains**
 
-**1. CivicFix Campus:**
+**1. CMS Campus:**
 - Complaint management for universities
 - Hostel, mess, infrastructure issues
 - Student council workflows
 
-**2. CivicFix Housing:**
+**2. CMS Housing:**
 - Residential society complaint management
 - Maintenance request tracking
 - Vendor management
 
-**3. CivicFix Utilities:**
+**3. CMS Utilities:**
 - Specialized for water/electricity utilities
 - Outage reporting and tracking
 - Service request management
 
 ### **7.4.2 SaaS Platform**
 
-**Model:** White-label CivicFix for multiple cities
+**Model:** White-label CMS for multiple cities
 
 **Features:**
 - Multi-tenancy (separate data per city)
@@ -2937,14 +2937,14 @@ The current implementation of CivicFix provides a solid foundation, but several 
 
 ## **7.5 Conclusion on Future Scope**
 
-The future of CivicFix is bright and multifaceted. The roadmap outlined above ensures that the system can:
+The future of CMS is bright and multifaceted. The roadmap outlined above ensures that the system can:
 
 1. **Evolve** with changing user needs and technology trends
 2. **Scale** from small towns to megacities
 3. **Expand** into related domains and use cases
 4. **Impact** urban governance and quality of life at scale
 
-The combination of technical enhancements (AI, real-time updates, mobile apps), user experience improvements (multi-language, accessibility), and research extensions positions CivicFix as a long-term platform for civic engagement.
+The combination of technical enhancements (AI, real-time updates, mobile apps), user experience improvements (multi-language, accessibility), and research extensions positions CMS as a long-term platform for civic engagement.
 
 **The journey from a BTech project to a widely-adopted civic technology platform is achievable with sustained development, user feedback, and community contribution.**
 
@@ -3183,10 +3183,10 @@ CREATE INDEX idx_notifications_read ON notifications(is_read);
 # Django Settings
 SECRET_KEY=your-secret-key-here
 DEBUG=False
-ALLOWED_HOSTS=civicfix.example.com,www.civicfix.example.com
+ALLOWED_HOSTS=CMS.example.com,www.CMS.example.com
 
 # Database
-DATABASE_URL=postgresql://civicfix_user:password@localhost:5432/civicfix
+DATABASE_URL=postgresql://CMS_user:password@localhost:5432/CMS
 
 # Redis
 REDIS_URL=redis://localhost:6379/0
@@ -3198,12 +3198,12 @@ EMAIL_PORT=587
 EMAIL_USE_TLS=True
 EMAIL_HOST_USER=apikey
 EMAIL_HOST_PASSWORD=your-sendgrid-api-key
-DEFAULT_FROM_EMAIL=noreply@civicfix.example.com
+DEFAULT_FROM_EMAIL=noreply@CMS.example.com
 
 # AWS S3 (Optional)
 AWS_ACCESS_KEY_ID=your-access-key
 AWS_SECRET_ACCESS_KEY=your-secret-key
-AWS_STORAGE_BUCKET_NAME=civicfix-media
+AWS_STORAGE_BUCKET_NAME=CMS-media
 AWS_S3_REGION_NAME=us-east-1
 
 # Google Maps API
@@ -3214,20 +3214,20 @@ SIMPLE_JWT_ACCESS_TOKEN_LIFETIME=15
 SIMPLE_JWT_REFRESH_TOKEN_LIFETIME=10080
 
 # CORS
-CORS_ALLOWED_ORIGINS=https://civicfix.example.com
+CORS_ALLOWED_ORIGINS=https://CMS.example.com
 ```
 
 ### **Frontend .env**
 
 ```env
 # API URL
-REACT_APP_API_URL=https://api.civicfix.example.com/api/v1
+REACT_APP_API_URL=https://api.CMS.example.com/api/v1
 
 # Google Maps
 REACT_APP_GOOGLE_MAPS_KEY=your-google-maps-key
 
 # App Settings
-REACT_APP_NAME=CivicFix 311
+REACT_APP_NAME=CMS
 REACT_APP_VERSION=1.0.0
 ```
 
@@ -3260,7 +3260,7 @@ REACT_APP_VERSION=1.0.0
 **Last Updated:** April 15, 2026  
 **Version:** 1.0 - Final Submission
 
-**Project Title:** CivicFix 311 - Smart Civic Complaint Management Portal  
+**Project Title:** CMS - Smart Civic Complaint Management Portal  
 **Student Name:** [Your Name]  
 **Roll Number:** [Your Roll Number]  
 **Department:** Computer Science & Engineering  
@@ -3269,4 +3269,4 @@ REACT_APP_VERSION=1.0.0
 
 ---
 
-**© 2026 CivicFix Project. All Rights Reserved.**
+**© 2026 CMS Project. All Rights Reserved.**

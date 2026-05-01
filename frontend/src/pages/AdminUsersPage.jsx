@@ -1,117 +1,81 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { authAPI } from '../services/api';
-import toast from 'react-hot-toast';
-import { formatDate } from '../utils/dateFormatter';
-
-const ROLE_COLORS = { admin: 'bg-purple-100 text-purple-800', field_officer: 'bg-blue-100 text-blue-800', dept_head: 'bg-teal-100 text-teal-800', citizen: 'bg-slate-100 text-slate-800' };
-const ROLE_LABELS = { admin: 'Admin', field_officer: 'Officer', dept_head: 'Dept Head', citizen: 'Citizen' };
 
 const DUMMY_USERS = [
-  { id: 'demo-1', first_name: 'Arun', last_name: 'Mehta', username: 'arun_admin', role: 'admin', department: { name: 'Administration' }, phone: '+91 98765 43210', date_joined: '2024-01-15', _demo: true },
-  { id: 'demo-2', first_name: 'Rajesh', last_name: 'Verma', username: 'rajesh_officer', role: 'field_officer', department: { name: 'Public Works' }, phone: '+91 98765 43211', date_joined: '2024-03-22', _demo: true },
-  { id: 'demo-3', first_name: 'Priya', last_name: 'Sharma', username: 'priya_head', role: 'dept_head', department: { name: 'Sanitation' }, phone: '+91 98765 43212', date_joined: '2024-02-10', _demo: true },
-  { id: 'demo-4', first_name: 'Animesh', last_name: 'Kapoor', username: 'animesh_k', role: 'citizen', department: null, phone: '+91 98765 43213', date_joined: '2025-06-05', _demo: true },
-  { id: 'demo-5', first_name: 'Sunita', last_name: 'Patel', username: 'sunita_officer', role: 'field_officer', department: { name: 'Water Department' }, phone: '+91 98765 43214', date_joined: '2024-07-19', _demo: true },
-  { id: 'demo-6', first_name: 'Mohit', last_name: 'Joshi', username: 'mohit_citizen', role: 'citizen', department: null, phone: '+91 98765 43215', date_joined: '2025-09-11', _demo: true },
-  { id: 'demo-7', first_name: 'Kavita', last_name: 'Rao', username: 'kavita_head', role: 'dept_head', department: { name: 'Electrical' }, phone: '+91 98765 43216', date_joined: '2024-04-30', _demo: true },
-  { id: 'demo-8', first_name: 'Vikram', last_name: 'Singh', username: 'vikram_officer', role: 'field_officer', department: { name: 'Drainage' }, phone: '+91 98765 43217', date_joined: '2024-08-14', _demo: true },
+  { id: 1, first_name: 'Animesh', last_name: 'Kapoor', username: 'animesh_k', email: 'animesh@example.com', role: 'citizen', is_active: true, date_joined: '2026-03-01' },
+  { id: 2, first_name: 'Rajesh', last_name: 'Verma', username: 'rajesh_v', email: 'rajesh@example.com', role: 'field_officer', department: { name: 'Public Works' }, is_active: true, date_joined: '2026-03-02' },
+  { id: 3, first_name: 'Sunita', last_name: 'Sharma', username: 'sunita_s', email: 'sunita@example.com', role: 'dept_head', department: { name: 'Water Department' }, is_active: true, date_joined: '2026-03-05' },
 ];
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState(DUMMY_USERS);
-  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('');
+  const [role, setRole] = useState('');
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const params = {};
-      if (roleFilter) params.role = roleFilter;
-      if (search) params.search = search;
-      const { data } = await authAPI.getUsers(params);
-      const list = data.results || data;
-      if (Array.isArray(list)) setUsers([...list, ...DUMMY_USERS]);
-    } catch { /* keep dummy data */ }
-    setLoading(false);
-  }, [roleFilter, search]);
-
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const load = async () => { try { const params = {}; if (search) params.search = search; if (role) params.role = role; const { data } = await authAPI.getUsers(params); if (data?.results?.length) setUsers(data.results); } catch {} };
+    load();
+  }, [search, role]);
 
   return (
-    <div className="flex-1 flex flex-col min-w-0">
-      <header className="flex items-center justify-between px-6 py-6 bg-white border-b border-slate-200">
+    <div className="flex-1 flex flex-col h-full space-y-6">
+      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-slide-up">
         <div>
-          <h2 className="text-2xl font-bold text-brand-navy">User Management</h2>
-          <p className="text-sm text-slate-500">{users.length} users</p>
+          <h2 className="text-3xl font-bold text-white tracking-tight">Users Management</h2>
+          <p className="text-slate-400">View and manage system users</p>
         </div>
       </header>
 
-      <section className="p-6">
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap gap-4 items-center">
-          <div className="flex-1 min-w-[240px]">
-            <div className="relative">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
-              <input className="w-full pl-10 pr-4 py-2 bg-slate-50 border-slate-200 rounded-lg focus:ring-primary focus:border-primary" placeholder="Search users..." type="text" value={search} onChange={(e) => setSearch(e.target.value)} />
-            </div>
-          </div>
-          <div className="flex gap-2">
-            {['', 'admin', 'dept_head', 'field_officer', 'citizen'].map((r) => (
-              <button key={r} onClick={() => setRoleFilter(r)} className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${roleFilter === r ? 'bg-brand-navy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
-                {r ? ROLE_LABELS[r] : 'All'}
-              </button>
-            ))}
-          </div>
+      <div className="glass-panel p-4 rounded-2xl flex flex-wrap gap-4 items-center animate-slide-up" style={{ animationDelay: '0.1s' }}>
+        <div className="flex-1 min-w-[240px] relative">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">search</span>
+          <input className="w-full bg-dark-900/50 border border-white/10 text-white placeholder-slate-500 rounded-xl pl-10 pr-4 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search users by name or email..." value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
-      </section>
+        <div className="flex gap-2 p-1 bg-dark-800 rounded-xl border border-white/5">
+          {[{ id: '', label: 'All' }, { id: 'citizen', label: 'Citizens' }, { id: 'field_officer', label: 'Officers' }, { id: 'dept_head', label: 'Dept Heads' }].map((r) => (
+            <button key={r.id} onClick={() => setRole(r.id)} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${role === r.id ? 'bg-primary text-white shadow-glow-primary' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>{r.label}</button>
+          ))}
+        </div>
+      </div>
 
-      <section className="px-6 pb-8 flex-1">
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          {loading ? (
-            <div className="flex items-center justify-center py-16"><span className="material-symbols-outlined animate-spin text-3xl text-brand-navy">progress_activity</span></div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200">
-                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">User</th>
-                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Role</th>
-                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Department</th>
-                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Phone</th>
-                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Joined</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {users.map((u) => (
-                    <tr key={u.id} className={`hover:bg-slate-50 transition-colors ${u._demo ? 'opacity-60' : ''}`}>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-brand-navy flex items-center justify-center text-white text-xs font-bold">
-                            {(u.first_name?.[0] || u.username?.[0] || '?').toUpperCase()}
-                          </div>
-                          <div>
-                            <p className="font-semibold text-slate-800 text-sm">{u.first_name} {u.last_name}</p>
-                            <p className="text-xs text-slate-500">@{u.username}</p>
-                          </div>
+      <div className="flex-1 glass-panel rounded-2xl overflow-hidden animate-slide-up" style={{ animationDelay: '0.2s' }}>
+        <div className="overflow-x-auto h-full">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-white/[0.02] border-b border-white/10 text-slate-400 text-xs uppercase tracking-widest font-bold">
+                <th className="px-6 py-4">User</th>
+                <th className="px-6 py-4">Role</th>
+                <th className="px-6 py-4">Department</th>
+                <th className="px-6 py-4">Status</th>
+                <th className="px-6 py-4">Joined</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {users.map((u) => {
+                const isStaff = ['field_officer', 'dept_head', 'admin'].includes(u.role);
+                const initials = `${u.first_name?.[0] || ''}${u.last_name?.[0] || ''}` || u.username?.[0] || '?';
+                return (
+                  <tr key={u.id} className="glass-table-row">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white border ${isStaff ? 'bg-gradient-to-br from-primary to-indigo-600 border-primary/30 shadow-glow-primary' : 'bg-dark-700 border-white/10'}`}>{initials.toUpperCase()}</div>
+                        <div>
+                          <p className="font-semibold text-slate-200">{u.first_name} {u.last_name}</p>
+                          <p className="text-xs text-slate-500">{u.email}</p>
                         </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${ROLE_COLORS[u.role] || 'bg-slate-100 text-slate-800'}`}>
-                          {ROLE_LABELS[u.role] || u.role}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{u.department_name || u.department?.name || '—'}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{u.phone || '—'}</td>
-                      <td className="px-6 py-4"><span className="font-mono text-xs text-slate-400">{formatDate(u.date_joined)}</span></td>
-                    </tr>
-                  ))}
-                  {users.length === 0 && <tr><td colSpan={5} className="px-6 py-12 text-center text-slate-400">No users found</td></tr>}
-                </tbody>
-              </table>
-            </div>
-          )}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4"><span className={`inline-flex px-2 py-1 text-[10px] uppercase font-bold rounded border ${isStaff ? 'bg-primary/10 text-primary border-primary/20' : 'bg-white/5 text-slate-300 border-white/10'}`}>{u.role.replace('_', ' ')}</span></td>
+                    <td className="px-6 py-4 text-slate-400">{u.department?.name || '—'}</td>
+                    <td className="px-6 py-4"><span className={`flex items-center gap-1.5 text-xs font-semibold ${u.is_active ? 'text-green-400' : 'text-slate-500'}`}><span className={`w-2 h-2 rounded-full ${u.is_active ? 'bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.5)]' : 'bg-slate-500'}`} />{u.is_active ? 'Active' : 'Inactive'}</span></td>
+                    <td className="px-6 py-4 text-slate-400 font-mono text-xs">{u.date_joined?.slice(0, 10)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

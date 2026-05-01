@@ -1,4 +1,4 @@
-# Multi-stage build for CivicFix Backend
+# Multi-stage build for CMS Backend
 FROM python:3.12-slim as builder
 
 WORKDIR /app
@@ -43,4 +43,4 @@ RUN python manage.py collectstatic --noinput || true
 EXPOSE 8000
 
 # Run with Gunicorn
-CMD ["gunicorn", "civicfix.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]
+CMD ["gunicorn", "CMS.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]

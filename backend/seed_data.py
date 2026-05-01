@@ -1,5 +1,5 @@
 import os, django
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'civicfix.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'CMS.settings')
 django.setup()
 
 from complaints.models import Department, Category

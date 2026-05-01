@@ -1,8 +1,8 @@
-# CivicFix 311 - Project Summary
+# CMS - Project Summary
 
 ## 🎯 Project Overview
 
-**CivicFix 311** is a full-stack civic complaint management system for Indian cities. Citizens report issues with photos and location, field officers resolve them, department heads monitor progress, and admins manage the entire system.
+**CMS** is a full-stack civic CMS for Indian cities. Citizens report issues with photos and location, field officers resolve them, department heads monitor progress, and admins manage the entire system.
 
 ### Technology Stack
 
@@ -65,7 +65,7 @@
 - QUICKSTART.md - 5-minute setup guide
 - PROJECT_SUMMARY.md - This file
 - README.md - Already existed
-- CivicFix_CursorPrompt.md - Technical specification
+- CMS_CursorPrompt.md - Technical specification
 
 ---
 
@@ -75,7 +75,7 @@
 
 ```
 backend/
-├── civicfix/               # Django project settings
+├── CMS/               # Django project settings
 │   ├── settings.py         # Base settings
 │   ├── settings_prod.py    # Production overrides
 │   ├── urls.py             # Main URL routing
@@ -384,7 +384,7 @@ docker-compose up -d
 
 ### Project Files
 - `README.md` - Project setup
-- `CivicFix_CursorPrompt.md` - Technical spec
+- `CMS_CursorPrompt.md` - Technical spec
 - `DEPLOYMENT.md` - Deployment guide
 - `QUICKSTART.md` - Quick start
 
